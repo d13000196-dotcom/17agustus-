@@ -5,898 +5,786 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffe5ef">
-<title>happyyyyy birthdayyyy cantiiii ♡</title>
+<title>Happy Birthday Sayang ♡</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --pink: #f5a9c3;
-  --pink-dark: #d9799d;
-  --pink-light: #fff0f5;
-  --yellow: #ffe6a1;
-  --cream: #fffaf0;
-  --white: #fff;
-  --text: #87566c;
-  --gold: #d6ae58;
+  --pink:#f5a9c3;
+  --pink-dark:#d9799d;
+  --pink-light:#fff0f5;
+  --yellow:#ffe6a1;
+  --cream:#fffaf0;
+  --text:#87566c;
+  --gold:#d6ae58;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  min-height:100vh;
+  font-family:'Quicksand',sans-serif;
+  background:#fff8f7;
+  color:var(--text);
+  overflow-x:hidden;
 }
 
-html { scroll-behavior: smooth; }
+button{font-family:inherit;cursor:pointer;border:0}
+.hidden{display:none!important}
 
-body {
-  min-height: 100vh;
-  font-family: 'Quicksand', sans-serif;
-  background: #fff8f7;
-  color: var(--text);
-  overflow-x: hidden;
+.bg-decoration{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
+.floating-heart{
+  position:absolute;
+  color:#efabc4;
+  opacity:.5;
+  animation:float 7s ease-in-out infinite;
 }
 
-.hidden { display: none !important; }
-
-/* BACKGROUND */
-
-.bg-decoration {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+.sparkle{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:#e9c66d;
+  border-radius:50%;
+  box-shadow:0 0 12px #e9c66d;
+  animation:twinkle 2s infinite alternate;
 }
 
-.floating-heart {
-  position: absolute;
-  color: #efabc4;
-  opacity: .5;
-  animation: float 7s ease-in-out infinite;
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-22px) rotate(12deg)}
 }
 
-@keyframes float {
-  0%,100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-22px) rotate(12deg); }
-}
-
-.sparkle {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  background: #e9c66d;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #e9c66d;
-  animation: twinkle 2s infinite alternate;
-}
-
-@keyframes twinkle {
-  from { opacity: .2; transform: scale(.6); }
-  to { opacity: 1; transform: scale(1.5); }
+@keyframes twinkle{
+  from{opacity:.2;transform:scale(.6)}
+  to{opacity:1;transform:scale(1.5)}
 }
 
 /* OPENING */
 
-#opening {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: grid;
-  place-items: center;
+#opening{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:grid;
+  place-items:center;
   background:
-    radial-gradient(circle at 20% 20%, #fff1f5, transparent 40%),
-    radial-gradient(circle at 80% 80%, #fff0cf, transparent 40%),
+    radial-gradient(circle at 20% 20%,#fff1f5,transparent 40%),
+    radial-gradient(circle at 80% 80%,#fff0cf,transparent 40%),
     #fffaf5;
-  transition: opacity .8s, visibility .8s;
+  transition:opacity .8s,visibility .8s;
 }
 
-#opening.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+#opening.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
 }
 
-.opening-content {
-  text-align: center;
-  padding: 20px;
+.opening-content{text-align:center;padding:20px}
+
+.opening-subtitle{
+  font-size:12px;
+  letter-spacing:4px;
+  color:#bc8297;
+  margin-bottom:34px;
 }
 
-.opening-subtitle {
-  font-size: 12px;
-  letter-spacing: 4px;
-  color: #bc8297;
-  margin-bottom: 34px;
-  text-transform: uppercase;
+.envelope{
+  width:220px;
+  height:150px;
+  position:relative;
+  margin:0 auto 30px;
+  cursor:pointer;
+  filter:drop-shadow(0 12px 16px #d9a5b74a);
+  transition:transform .3s;
 }
 
-.envelope {
-  width: 220px;
-  height: 150px;
-  position: relative;
-  margin: 0 auto 30px;
-  cursor: pointer;
-  filter: drop-shadow(0 12px 16px #d9a5b74a);
-  transition: transform .3s;
+.envelope:hover{transform:translateY(-8px) rotate(-2deg)}
+
+.envelope-body{
+  position:absolute;
+  inset:0;
+  background:#f5b9ce;
+  border:2px solid #e99bb7;
+  border-radius:9px;
+  overflow:hidden;
 }
 
-.envelope:hover {
-  transform: translateY(-8px) rotate(-2deg);
+.envelope-body:before,.envelope-body:after{
+  content:"";
+  position:absolute;
+  bottom:-48px;
+  width:155px;
+  height:155px;
+  background:#ffd9e5;
+  border:1px solid #e99bb7;
+  transform:rotate(45deg);
 }
 
-.envelope-body {
-  position: absolute;
-  inset: 0;
-  background: #f5b9ce;
-  border: 2px solid #e99bb7;
-  border-radius: 9px;
-  overflow: hidden;
+.envelope-body:before{left:-78px}
+.envelope-body:after{right:-78px}
+
+.envelope-flap{
+  position:absolute;
+  z-index:3;
+  top:0;
+  left:0;
+  width:0;
+  height:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-top:85px solid #ec9fba;
+  transform-origin:top;
+  transition:transform .7s;
 }
 
-.envelope-body::before,
-.envelope-body::after {
-  content: "";
-  position: absolute;
-  bottom: -48px;
-  width: 155px;
-  height: 155px;
-  background: #ffd9e5;
-  border: 1px solid #e99bb7;
-  transform: rotate(45deg);
+.envelope.open .envelope-flap{transform:rotateX(180deg)}
+
+.envelope-letter{
+  position:absolute;
+  z-index:2;
+  left:22px;
+  bottom:12px;
+  width:176px;
+  height:105px;
+  background:white;
+  border-radius:5px;
+  display:grid;
+  place-items:center;
+  font-family:'Playfair Display',serif;
+  color:#d47f9e;
+  transition:transform .7s;
 }
 
-.envelope-body::before { left: -78px; }
-.envelope-body::after { right: -78px; }
+.envelope.open .envelope-letter{transform:translateY(-75px)}
 
-.envelope-flap {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  border-left: 110px solid transparent;
-  border-right: 110px solid transparent;
-  border-top: 85px solid #ec9fba;
-  transform-origin: top;
-  transition: transform .7s;
+.envelope-heart{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:58%;
+  transform:translate(-50%,-50%);
+  color:#d9799d;
+  font-size:26px;
 }
 
-.envelope.open .envelope-flap {
-  transform: rotateX(180deg);
+.opening-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,7vw,42px);
+  color:#c87897;
+  margin-bottom:10px;
 }
 
-.envelope-letter {
-  position: absolute;
-  z-index: 2;
-  left: 22px;
-  bottom: 12px;
-  width: 176px;
-  height: 105px;
-  background: white;
-  border-radius: 5px;
-  display: grid;
-  place-items: center;
-  font-family: 'Playfair Display', serif;
-  color: #d47f9e;
-  transition: transform .7s;
+.opening-hint{
+  font-size:12px;
+  letter-spacing:2px;
+  color:#b48b9c;
+  animation:pulse 1.5s infinite;
 }
 
-.envelope.open .envelope-letter {
-  transform: translateY(-75px);
+@keyframes pulse{50%{opacity:.45}}
+
+/* PIN */
+
+#pinScreen{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#fff9f5;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  opacity:0;
+  visibility:hidden;
+  transition:.6s;
 }
 
-.envelope-heart {
-  position: absolute;
-  z-index: 5;
-  left: 50%;
-  top: 58%;
-  transform: translate(-50%,-50%);
-  font-size: 26px;
+#pinScreen.show{opacity:1;visibility:visible}
+
+.pin-card{
+  width:min(100%,360px);
+  background:#fff0f5;
+  border:2px solid #e9a5bc;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 40px #d99db42c;
+  text-align:center;
 }
 
-.opening-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(28px, 7vw, 42px);
-  color: #c87897;
-  margin-bottom: 10px;
+.pin-top{
+  background:#f3b6ca;
+  padding:13px 17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#98536e;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:2px;
 }
 
-.opening-hint {
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: #b48b9c;
-  animation: pulse 1.5s infinite;
+.pin-dots{display:flex;gap:5px}
+.pin-dots span{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#ffeaf1;
 }
 
-@keyframes pulse {
-  50% { opacity: .45; }
+.pin-body{padding:20px 22px 25px}
+
+/* ANIMATED PIXEL ROBOT */
+
+.robot-container{
+  width:145px;
+  height:165px;
+  margin:0 auto 10px;
+  position:relative;
+  overflow:visible;
 }
 
-/* PIN SCREEN */
-
-#pinScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 15;
-  background: #fff9f5;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  opacity: 0;
-  visibility: hidden;
-  transition: .6s;
+.robot{
+  width:145px;
+  height:160px;
+  overflow:visible;
+  animation:robotFloat 3s ease-in-out infinite;
 }
 
-#pinScreen.show {
-  opacity: 1;
-  visibility: visible;
+@keyframes robotFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
 }
 
-.pin-card {
-  width: min(100%, 340px);
-  background: #fff0f5;
-  border: 2px solid #e9a5bc;
-  border-radius: 17px;
-  overflow: hidden;
-  box-shadow: 0 15px 40px #d99db42c;
-  text-align: center;
+.robot-eye{
+  transform-origin:center;
+  animation:blink 4s infinite;
 }
 
-.pin-top {
-  background: #f3b6ca;
-  padding: 11px 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #98536e;
-  font-weight: 800;
-  font-size: 12px;
-  letter-spacing: 2px;
+@keyframes blink{
+  0%,45%,49%,100%{transform:scaleY(1)}
+  47%{transform:scaleY(.08)}
 }
 
-.pin-dots {
-  display: flex;
-  gap: 5px;
+.robot-arm-left{
+  transform-origin:38px 113px;
+  animation:waveLeft 2s ease-in-out infinite;
 }
 
-.pin-dots span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ffeaf1;
+.robot-arm-right{
+  transform-origin:107px 113px;
+  animation:waveRight 2.5s ease-in-out infinite;
 }
 
-.pin-body {
-  padding: 20px 22px 24px;
+@keyframes waveLeft{
+  0%,100%{transform:rotate(0)}
+  50%{transform:rotate(-18deg)}
 }
 
-/* =================================
-   LIVE PIXEL ROBOT
-================================= */
-
-.robot-stage {
-  width: 100%;
-  height: 155px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  margin: 0 auto 12px;
+@keyframes waveRight{
+  0%,100%{transform:rotate(0)}
+  50%{transform:rotate(12deg)}
 }
 
-.pixel-robot {
-  width: 120px;
-  height: 135px;
-  position: relative;
-  flex-shrink: 0;
-  animation: robotFloat 2s ease-in-out infinite,
-             robotTravel 7s ease-in-out infinite;
+.flying-heart{
+  position:absolute;
+  right:-5px;
+  top:8px;
+  width:31px;
+  height:31px;
+  animation:heartFly 2.6s ease-in-out infinite;
 }
 
-.robot-svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  image-rendering: pixelated;
+@keyframes heartFly{
+  0%{transform:translate(0,15px) scale(.6) rotate(-15deg);opacity:0}
+  20%{opacity:1}
+  60%{transform:translate(20px,-24px) scale(1.1) rotate(15deg);opacity:1}
+  100%{transform:translate(30px,-45px) scale(.7);opacity:0}
 }
 
-/* Mata */
-
-.robot-eyes {
-  transform-origin: center;
-  animation: eyeBlink 4s infinite;
+.pin-message{
+  font-size:13px;
+  line-height:1.8;
+  font-weight:700;
+  color:#a75e7b;
+  margin-bottom:18px;
 }
 
-/* Antena */
-
-.robot-antenna {
-  transform-origin: 80px 20px;
-  animation: antennaMove 2s ease-in-out infinite;
+.pin-display{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:20px;
 }
 
-/* Tangan */
-
-.robot-arm-left {
-  transform-origin: 48px 105px;
-  animation: leftArm 2s ease-in-out infinite;
+.pin-display span{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  border:2px solid #d88da9;
+  background:white;
+  transition:.2s;
 }
 
-.robot-arm-right {
-  transform-origin: 112px 105px;
-  animation: rightArm 1.5s ease-in-out infinite;
+.pin-display span.filled{background:#d88da9}
+
+.keypad{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  max-width:245px;
+  margin:auto;
 }
 
-/* Heart */
-
-.robot-heart {
-  transform-origin: center;
-  animation: heartBeat 1s ease-in-out infinite;
+.keypad button{
+  height:49px;
+  border-radius:10px;
+  background:white;
+  color:#a55d79;
+  font-size:17px;
+  font-weight:800;
+  border:1px solid #f0bfd0;
+  box-shadow:0 3px 0 #e8b4c6;
+  transition:.15s;
 }
 
-/* Robot shadow */
-
-.robot-shadow {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  width: 65px;
-  height: 9px;
-  border-radius: 50%;
-  background: #d99db4;
-  opacity: .2;
-  transform: translateX(-50%);
-  animation: shadowMove 2s ease-in-out infinite;
+.keypad button:active{
+  transform:translateY(3px);
+  box-shadow:none;
 }
 
-/* Flying heart */
-
-.flying-heart {
-  position: absolute;
-  width: 27px;
-  height: 27px;
-  left: 50%;
-  top: 45px;
-  opacity: 0;
-  pointer-events: none;
-  animation: flyingHeart 3.8s ease-in-out infinite;
+.keypad .special{
+  background:#ffe4ad;
+  border-color:#e8ce8c;
+  color:#9c7740;
 }
 
-.flying-heart path {
-  fill: #ff547b;
-  filter: drop-shadow(0 3px 4px #e88aa9);
-}
-
-@keyframes robotFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
-@keyframes robotTravel {
-  0%,15% { margin-left: -12px; }
-  45%,65% { margin-left: 18px; }
-  85%,100% { margin-left: -12px; }
-}
-
-@keyframes eyeBlink {
-  0%,44%,48%,100% { transform: scaleY(1); }
-  46% { transform: scaleY(.12); }
-}
-
-@keyframes antennaMove {
-  0%,100% { transform: rotate(0); }
-  50% { transform: rotate(9deg); }
-}
-
-@keyframes leftArm {
-  0%,100% { transform: rotate(0); }
-  50% { transform: rotate(-9deg); }
-}
-
-@keyframes rightArm {
-  0%,100% { transform: rotate(0); }
-  50% { transform: rotate(13deg); }
-}
-
-@keyframes heartBeat {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.12); }
-}
-
-@keyframes shadowMove {
-  0%,100% { transform: translateX(-50%) scale(1); opacity: .2; }
-  50% { transform: translateX(-50%) scale(.7); opacity: .1; }
-}
-
-@keyframes flyingHeart {
-  0%,12% {
-    opacity: 0;
-    transform: translate(0,0) scale(.3) rotate(0);
-  }
-  20% { opacity: 1; }
-  65% {
-    opacity: 1;
-    transform: translate(105px,-45px) scale(1.25) rotate(25deg);
-  }
-  85%,100% {
-    opacity: 0;
-    transform: translate(145px,-80px) scale(.4) rotate(40deg);
-  }
-}
-
-.pin-message {
-  font-size: 13px;
-  line-height: 1.8;
-  font-weight: 700;
-  color: #a75e7b;
-  margin-bottom: 18px;
-}
-
-.pin-display {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 19px;
-}
-
-.pin-display span {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid #d88da9;
-  background: white;
-}
-
-.pin-display span.filled {
-  background: #d88da9;
-}
-
-.keypad {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-  max-width: 230px;
-  margin: auto;
-}
-
-.keypad button {
-  height: 43px;
-  border-radius: 8px;
-  background: #fff;
-  color: #a55d79;
-  font-size: 16px;
-  font-weight: 800;
-  border: 1px solid #f0bfd0;
-  box-shadow: 0 3px 0 #e8b4c6;
-  transition: .15s;
-}
-
-.keypad button:active {
-  transform: translateY(3px);
-  box-shadow: none;
-}
-
-.keypad button:last-child,
-.keypad button:nth-child(11) {
-  background: #ffe4ad;
-  border-color: #e8ce8c;
-  color: #9c7740;
-}
-
-.pin-error {
-  min-height: 20px;
-  margin-top: 15px;
-  font-size: 11px;
-  color: #c75f7f;
-  font-weight: 700;
+.pin-error{
+  min-height:23px;
+  margin-top:15px;
+  font-size:11px;
+  color:#c75f7f;
+  font-weight:700;
 }
 
 /* COUNTDOWN */
 
-#countdownScreen {
-  min-height: 100vh;
-  position: relative;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  padding: 25px;
+#countdownScreen{
+  min-height:100vh;
+  position:relative;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  padding:25px;
   background:
-    radial-gradient(circle at top left, #ffe5ef, transparent 45%),
-    radial-gradient(circle at bottom right, #fff0c8, transparent 45%),
+    radial-gradient(circle at top left,#ffe5ef,transparent 45%),
+    radial-gradient(circle at bottom right,#fff0c8,transparent 45%),
     #fffaf5;
 }
 
-.countdown-card {
-  width: min(100%, 470px);
-  padding: 35px 20px;
-  text-align: center;
-  background: #ffffffc9;
-  border: 1px solid #f3c6d5;
-  border-radius: 28px;
-  box-shadow: 0 15px 45px #d99db32b;
+.countdown-card{
+  width:min(100%,470px);
+  padding:35px 20px;
+  text-align:center;
+  background:#ffffffc9;
+  border:1px solid #f3c6d5;
+  border-radius:28px;
+  box-shadow:0 15px 45px #d99db32b;
 }
 
-.countdown-crown {
-  font-size: 43px;
-  margin-bottom: 15px;
+.crown-svg{width:48px;height:48px;margin-bottom:15px}
+
+.countdown-title{
+  font-family:'Playfair Display',serif;
+  color:#cb7898;
+  font-size:clamp(24px,6vw,34px);
+  line-height:1.5;
+  margin-bottom:10px;
 }
 
-.countdown-title {
-  font-family: 'Playfair Display', serif;
-  color: #cb7898;
-  font-size: clamp(24px, 6vw, 34px);
-  line-height: 1.5;
-  margin-bottom: 10px;
+.countdown-description{
+  font-size:13px;
+  line-height:2;
+  color:#aa7c8d;
+  margin-bottom:25px;
 }
 
-.countdown-description {
-  font-size: 13px;
-  line-height: 2;
-  color: #aa7c8d;
-  margin-bottom: 25px;
+.countdown-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
 }
 
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+.countdown-unit{
+  background:#fff0f5;
+  border:1px solid #f1c4d4;
+  border-radius:13px;
+  padding:15px 4px;
 }
 
-.countdown-unit {
-  background: #fff0f5;
-  border: 1px solid #f1c4d4;
-  border-radius: 13px;
-  padding: 15px 4px;
+.countdown-unit strong{
+  display:block;
+  font-size:clamp(19px,5vw,26px);
+  color:#c66d91;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
 }
 
-.countdown-unit strong {
-  display: block;
-  font-size: clamp(20px, 5vw, 27px);
-  color: #c66d91;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+.countdown-unit span{
+  display:block;
+  font-size:9px;
+  margin-top:7px;
+  letter-spacing:1px;
+  color:#b88b9d;
 }
 
-.countdown-unit span {
-  display: block;
-  font-size: 9px;
-  margin-top: 7px;
-  letter-spacing: 1px;
-  color: #b88b9d;
+.countdown-date{
+  margin-top:23px;
+  color:#d1a35b;
+  font-weight:800;
+  letter-spacing:2px;
+  font-size:11px;
 }
 
-.countdown-date {
-  margin-top: 23px;
-  color: #d1a35b;
-  font-weight: 800;
-  letter-spacing: 2px;
-  font-size: 11px;
+.countdown-small{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:13px;
+  color:#bb849b;
+  margin-top:19px;
 }
 
-.countdown-small {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 13px;
-  color: #bb849b;
-  margin-top: 19px;
+/* MAIN */
+
+#mainPage{
+  position:relative;
+  z-index:1;
+  display:none;
+  overflow:hidden;
 }
 
-/* MAIN PAGE */
-
-#mainPage {
-  position: relative;
-  z-index: 1;
-  display: none;
-  overflow: hidden;
-}
-
-.hero {
-  min-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 65px 20px;
-  text-align: center;
+.hero{
+  min-height:90vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:65px 20px;
+  text-align:center;
   background:
-    radial-gradient(circle at 20% 20%, #ffe6ef, transparent 40%),
-    radial-gradient(circle at 80% 80%, #fff0c9, transparent 40%),
+    radial-gradient(circle at 20% 20%,#ffe6ef,transparent 40%),
+    radial-gradient(circle at 80% 80%,#fff0c9,transparent 40%),
     #fffaf5;
 }
 
-.hero-crown {
-  font-size: 54px;
-  animation: float 4s infinite;
+.hero-crown{width:60px;height:60px}
+
+.hero-label{
+  color:#bd8b9c;
+  letter-spacing:4px;
+  font-size:10px;
+  margin:25px 0 13px;
+  font-weight:800;
 }
 
-.hero-label {
-  color: #bd8b9c;
-  letter-spacing: 4px;
-  font-size: 10px;
-  margin: 25px 0 13px;
-  font-weight: 800;
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(37px,9vw,65px);
+  line-height:1.25;
+  color:#d77f9e;
 }
 
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(37px, 9vw, 65px);
-  line-height: 1.25;
-  color: #d77f9e;
+.hero h1 span{
+  display:block;
+  color:#d5af62;
+  font-style:italic;
 }
 
-.hero h1 span {
-  display: block;
-  color: #d5af62;
-  font-style: italic;
+.hero-subtitle{
+  font-size:13px;
+  margin-top:22px;
+  line-height:2;
+  color:#ae8192;
 }
 
-.hero-subtitle {
-  font-size: 13px;
-  margin-top: 22px;
-  line-height: 2;
-  color: #ae8192;
+.hero-divider{
+  width:75px;
+  height:2px;
+  background:#e9c77e;
+  margin-top:28px;
 }
 
-.hero-divider {
-  width: 75px;
-  height: 2px;
-  background: #e9c77e;
-  margin-top: 28px;
-}
-
-.scroll-hint {
-  margin-top: 48px;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #bf91a2;
+.scroll-hint{
+  margin-top:48px;
+  font-size:10px;
+  letter-spacing:3px;
+  color:#bf91a2;
 }
 
 /* SECTIONS */
 
-.section {
-  padding: 80px 20px;
-  max-width: 950px;
-  margin: auto;
+.section{
+  padding:80px 20px;
+  max-width:950px;
+  margin:auto;
 }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: 35px;
+.section-heading{
+  text-align:center;
+  margin-bottom:35px;
 }
 
-.section-heading small {
-  color: #d0a45f;
-  font-weight: 800;
-  font-size: 10px;
-  letter-spacing: 3px;
+.section-heading small{
+  color:#d0a45f;
+  font-weight:800;
+  font-size:10px;
+  letter-spacing:3px;
 }
 
-.section-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(27px, 6vw, 39px);
-  color: #cb7898;
-  margin-top: 10px;
+.section-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(27px,6vw,39px);
+  color:#cb7898;
+  margin-top:10px;
 }
 
-.section-heading p {
-  color: #b18a99;
-  font-size: 12px;
-  margin-top: 10px;
+.section-heading p{
+  color:#b18a99;
+  font-size:12px;
+  margin-top:10px;
 }
 
 /* LETTER */
 
-.letter-card {
-  background: linear-gradient(145deg, #fffdfb, #fff0f5);
-  border: 1px solid #f0c6d5;
-  padding: clamp(23px, 6vw, 45px);
-  border-radius: 8px 8px 22px 22px;
-  box-shadow: 0 14px 35px #d69eb21c;
-  position: relative;
+.letter-card{
+  background:linear-gradient(145deg,#fffdfb,#fff0f5);
+  border:1px solid #f0c6d5;
+  padding:clamp(23px,6vw,45px);
+  border-radius:8px 8px 22px 22px;
+  box-shadow:0 14px 35px #d69eb21c;
+  position:relative;
 }
 
-.letter-card::before {
-  content: "♡";
-  position: absolute;
-  right: 18px;
-  top: 10px;
-  font-size: 28px;
-  color: #e5adc0;
+.letter-card:before{
+  content:"♡";
+  position:absolute;
+  right:18px;
+  top:10px;
+  font-size:28px;
+  color:#e5adc0;
 }
 
-.letter-top {
-  text-align: center;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 19px;
-  color: #c77d99;
-  margin-bottom: 25px;
+.letter-top{
+  text-align:center;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:19px;
+  color:#c77d99;
+  margin-bottom:25px;
 }
 
-.letter-text {
-  font-size: 14px;
-  line-height: 2.2;
-  color: #936b7c;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
+.letter-text{
+  font-size:14px;
+  line-height:2.2;
+  color:#936b7c;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
 }
 
-.letter-bottom {
-  text-align: right;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 19px;
-  color: #ce88a2;
-  margin-top: 28px;
+.letter-bottom{
+  text-align:right;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:19px;
+  color:#ce88a2;
+  margin-top:28px;
 }
 
-/* PHOTO BOOK */
+/* UNIFIED PHOTO BOOK */
 
-.photo-intro {
-  text-align: center;
-  font-size: 12px;
-  line-height: 2;
-  color: #b08b9a;
-  margin-top: -20px;
-  margin-bottom: 35px;
+.photo-intro{
+  text-align:center;
+  font-size:12px;
+  line-height:2;
+  color:#b08b9a;
+  margin-top:-20px;
+  margin-bottom:35px;
 }
 
-.photo-group-title {
-  font-family: 'Playfair Display', serif;
-  color: #cb7898;
-  font-size: 22px;
-  margin: 35px 0 18px;
-  text-align: center;
+.photobook{
+  background:linear-gradient(145deg,#fffdfb,#fff0f5);
+  border:1px solid #f0c6d5;
+  border-radius:18px;
+  padding:15px;
+  box-shadow:0 12px 35px #d69eb21c;
 }
 
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
+.photobook-header{
+  text-align:center;
+  padding:15px 5px 22px;
+  border-bottom:1px dashed #e8b9ca;
+  margin-bottom:20px;
 }
 
-.photo-card {
-  background: white;
-  padding: 9px 9px 15px;
-  border: 1px solid #f1d2dc;
-  box-shadow: 0 7px 17px #d79db21c;
-  border-radius: 5px;
-  transform: rotate(var(--rotate, 0deg));
-  transition: transform .3s, box-shadow .3s;
+.photobook-header h3{
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  color:#cb7898;
 }
 
-.photo-card:hover {
-  transform: translateY(-6px) rotate(0deg);
-  box-shadow: 0 13px 23px #d79db238;
+.photobook-header p{
+  font-size:11px;
+  color:#b18a99;
+  margin-top:7px;
 }
 
-.photo-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  background: #fff0f5;
-  border-radius: 3px;
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
 }
 
-.photo-card figcaption {
-  text-align: center;
-  color: #bd8299;
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  font-size: 13px;
-  margin-top: 11px;
+.photo-card{
+  background:white;
+  padding:8px 8px 13px;
+  border:1px solid #f1d2dc;
+  box-shadow:0 5px 15px #d79db21c;
+  border-radius:5px;
+  transform:rotate(var(--rotate,0deg));
+  transition:transform .3s,box-shadow .3s;
+  cursor:pointer;
+  min-width:0;
+}
+
+.photo-card:hover{
+  transform:translateY(-5px) rotate(0);
+  box-shadow:0 13px 23px #d79db238;
+}
+
+.photo-card img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  background:#fff0f5;
+  border-radius:3px;
+}
+
+.photo-card figcaption{
+  text-align:center;
+  color:#bd8299;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:12px;
+  margin-top:10px;
+}
+
+.photo-card.broken img{
+  display:none;
+}
+
+.photo-card.broken{
+  min-height:150px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#fff0f5,#ffe9c8);
 }
 
 /* FINAL */
 
-.final-section {
-  padding: 85px 20px 65px;
-  text-align: center;
+.final-section{
+  padding:85px 20px 65px;
+  text-align:center;
   background:
-    radial-gradient(circle at 50% 10%, #ffe2ed, transparent 55%),
+    radial-gradient(circle at 50% 10%,#ffe2ed,transparent 55%),
     #fff9f1;
 }
 
-.final-flower {
-  font-size: 45px;
-  margin-bottom: 20px;
+.final-flower{
+  width:52px;
+  height:52px;
+  margin:0 auto 20px;
 }
 
-.final-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(25px, 6vw, 39px);
-  line-height: 1.6;
-  color: #ce7999;
+.final-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(25px,6vw,39px);
+  line-height:1.6;
+  color:#ce7999;
 }
 
-.final-subtitle {
-  color: #b89578;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-top: 22px;
+.final-subtitle{
+  color:#b89578;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:22px;
 }
 
-footer {
-  text-align: center;
-  background: #fff1f5;
-  padding: 20px;
-  color: #c18ba0;
-  font-size: 10px;
-  letter-spacing: 1px;
+footer{
+  text-align:center;
+  background:#fff1f5;
+  padding:20px;
+  color:#c18ba0;
+  font-size:10px;
+  letter-spacing:1px;
 }
 
-/* PHOTO MODAL */
+/* PHOTO VIEWER */
 
-#photoModal {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: none;
-  place-items: center;
-  background: #5b3042d9;
-  padding: 20px;
+#photoModal{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:none;
+  place-items:center;
+  background:#5b3042e8;
+  padding:20px;
 }
 
-#photoModal.show {
-  display: grid;
+#photoModal.show{display:grid}
+
+#photoModal img{
+  max-width:95%;
+  max-height:78vh;
+  object-fit:contain;
+  border:7px solid white;
+  border-radius:5px;
 }
 
-#photoModal img {
-  max-width: 95%;
-  max-height: 78vh;
-  object-fit: contain;
-  border: 7px solid white;
-  border-radius: 5px;
+.modal-close{
+  position:absolute;
+  top:25px;
+  right:25px;
+  background:white;
+  color:#c16e8f;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  font-size:22px;
 }
 
-.modal-close {
-  position: absolute;
-  top: 25px;
-  right: 25px;
-  background: white;
-  color: #c16e8f;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-size: 20px;
+@media(min-width:650px){
+  .photo-grid{grid-template-columns:repeat(3,1fr);gap:22px}
+  .photobook{padding:25px}
 }
 
-/* RESPONSIVE */
-
-@media (min-width: 650px) {
-  .photo-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-  }
-}
-
-@media (max-width: 380px) {
-  .countdown-grid { gap: 5px; }
-  .countdown-unit { padding: 12px 2px; }
-  .pin-body { padding: 16px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pixel-robot,
-  .robot-eyes,
-  .robot-antenna,
-  .robot-arm-left,
-  .robot-arm-right,
-  .robot-heart,
-  .robot-shadow,
-  .flying-heart {
-    animation-duration: 6s;
-  }
+@media(max-width:380px){
+  .countdown-grid{gap:5px}
+  .countdown-unit{padding:12px 2px}
+  .pin-body{padding:16px}
+  .pin-display{gap:7px}
+  .pin-display span{width:11px;height:11px}
 }
 </style>
 </head>
@@ -923,124 +811,92 @@ footer {
   </div>
 </div>
 
-<!-- PIN -->
+<!-- PIN SCREEN -->
 
 <div id="pinScreen">
   <div class="pin-card">
 
     <div class="pin-top">
       <span>♡ LOVE LETTER ♡</span>
-      <div class="pin-dots">
-        <span></span><span></span><span></span>
-      </div>
+      <div class="pin-dots"><span></span><span></span><span></span></div>
     </div>
 
     <div class="pin-body">
 
-      <!-- LIVE ROBOT PIXEL ART -->
+      <!-- ROBOT SVG ANIMATION -->
 
-      <div class="robot-stage">
+      <div class="robot-container">
 
-        <div class="robot-shadow"></div>
+        <svg class="robot" viewBox="0 0 145 160" xmlns="http://www.w3.org/2000/svg">
 
-        <div class="pixel-robot">
+          <!-- Antenna -->
+          <path d="M72 16V27" stroke="#d9799d" stroke-width="6"/>
+          <rect x="65" y="5" width="14" height="14" fill="#28202a"/>
+          <rect x="69" y="9" width="6" height="6" fill="#ff8bb4"/>
 
-          <svg class="robot-svg"
-               viewBox="0 0 160 160"
-               xmlns="http://www.w3.org/2000/svg"
-               shape-rendering="crispEdges">
+          <!-- Head -->
+          <path d="M25 36H120V99H25Z" fill="#28202a"/>
+          <path d="M32 43H113V91H32Z" fill="#fff0f5"/>
 
-            <!-- ANTENA -->
-            <g class="robot-antenna">
-              <rect x="77" y="15" width="6" height="15" fill="#29232e"/>
-              <rect x="72" y="5" width="16" height="13" fill="#29232e"/>
-              <rect x="75" y="8" width="10" height="7" fill="#ff8db1"/>
-            </g>
+          <!-- Ears -->
+          <rect x="17" y="51" width="12" height="28" fill="#28202a"/>
+          <rect x="116" y="51" width="12" height="28" fill="#28202a"/>
+          <rect x="20" y="57" width="8" height="15" fill="#f5a9c3"/>
+          <rect x="117" y="57" width="8" height="15" fill="#f5a9c3"/>
 
-            <!-- TELINGA -->
-            <rect x="26" y="35" width="15" height="24" fill="#29232e"/>
-            <rect x="119" y="35" width="15" height="24" fill="#29232e"/>
+          <!-- Pink hair details -->
+          <rect x="36" y="34" width="13" height="9" fill="#f5a9c3"/>
+          <rect x="96" y="34" width="13" height="9" fill="#f5a9c3"/>
 
-            <!-- KEPALA -->
-            <path d="M41 25H119V35H130V88H119V99H41V88H30V35H41Z"
-                  fill="#29232e"/>
+          <!-- Eyes -->
+          <g class="robot-eye">
+            <rect x="43" y="56" width="15" height="19" fill="#28202a"/>
+            <rect x="87" y="56" width="15" height="19" fill="#28202a"/>
+            <rect x="47" y="59" width="7" height="9" fill="#fff"/>
+            <rect x="91" y="59" width="7" height="9" fill="#fff"/>
+          </g>
 
-            <!-- TELINGA DALAM -->
-            <rect x="42" y="28" width="14" height="14" fill="#ff8db1"/>
-            <rect x="104" y="28" width="14" height="14" fill="#ff8db1"/>
+          <!-- Blush -->
+          <rect x="34" y="78" width="12" height="5" rx="2" fill="#f4a5bf"/>
+          <rect x="100" y="78" width="12" height="5" rx="2" fill="#f4a5bf"/>
 
-            <!-- WAJAH -->
-            <rect x="40" y="43" width="80" height="43" fill="#ffeaf1"/>
+          <!-- Mouth -->
+          <path d="M65 83Q72 90 79 83" stroke="#bb6489" stroke-width="3" fill="none" stroke-linecap="round"/>
 
-            <!-- MATA -->
-            <g class="robot-eyes">
-              <rect x="51" y="53" width="13" height="17" fill="#29232e"/>
-              <rect x="96" y="53" width="13" height="17" fill="#29232e"/>
-              <rect x="54" y="55" width="4" height="4" fill="#fff"/>
-              <rect x="99" y="55" width="4" height="4" fill="#fff"/>
-            </g>
+          <!-- Neck -->
+          <rect x="65" y="98" width="14" height="9" fill="#d9799d"/>
 
-            <!-- PIPI -->
-            <rect x="43" y="75" width="13" height="5" fill="#f4a3bc"/>
-            <rect x="104" y="75" width="13" height="5" fill="#f4a3bc"/>
+          <!-- Body -->
+          <rect x="39" y="104" width="67" height="43" rx="10" fill="#28202a"/>
+          <rect x="45" y="109" width="55" height="32" rx="7" fill="#fff0f5"/>
 
-            <!-- MULUT -->
-            <rect x="74" y="77" width="12" height="3" fill="#b55e7e"/>
-            <rect x="77" y="80" width="6" height="2" fill="#b55e7e"/>
+          <!-- Heart -->
+          <path d="M72 132 C68 128 55 120 63 115 C67 112 72 117 72 120 C75 115 82 112 86 117 C92 125 78 130 72 135Z" fill="#ed648d"/>
 
-            <!-- BADAN -->
-            <path d="M50 102H110V143H50Z" fill="#29232e"/>
-            <rect x="56" y="108" width="48" height="29" fill="#ffeaf1"/>
+          <!-- Left waving arm -->
+          <g class="robot-arm-left">
+            <rect x="23" y="107" width="14" height="30" rx="3" fill="#28202a"/>
+            <rect x="27" y="111" width="7" height="21" fill="#f5a9c3"/>
+          </g>
 
-            <!-- LEHER -->
-            <rect x="72" y="96" width="16" height="8" fill="#29232e"/>
+          <!-- Right arm -->
+          <g class="robot-arm-right">
+            <rect x="108" y="107" width="14" height="30" rx="3" fill="#28202a"/>
+            <rect x="111" y="111" width="7" height="21" fill="#f5a9c3"/>
+          </g>
 
-            <!-- TANGAN KIRI -->
-            <g class="robot-arm-left">
-              <rect x="30" y="105" width="15" height="28" fill="#29232e"/>
-              <rect x="25" y="126" width="19" height="11" fill="#29232e"/>
-              <rect x="31" y="108" width="10" height="20" fill="#ffb8cd"/>
-            </g>
+          <!-- Feet -->
+          <rect x="49" y="145" width="19" height="7" fill="#28202a"/>
+          <rect x="77" y="145" width="19" height="7" fill="#28202a"/>
+          <rect x="53" y="145" width="11" height="4" fill="#f5a9c3"/>
+          <rect x="81" y="145" width="11" height="4" fill="#f5a9c3"/>
 
-            <!-- TANGAN KANAN -->
-            <g class="robot-arm-right">
-              <rect x="115" y="105" width="15" height="28" fill="#29232e"/>
-              <rect x="116" y="126" width="19" height="11" fill="#29232e"/>
-              <rect x="118" y="108" width="10" height="20" fill="#ffb8cd"/>
-            </g>
+        </svg>
 
-            <!-- KAKI -->
-            <rect x="56" y="140" width="17" height="10" fill="#29232e"/>
-            <rect x="87" y="140" width="17" height="10" fill="#29232e"/>
-
-            <!-- SEPATU -->
-            <rect x="51" y="148" width="23" height="5" fill="#ffb8cd"/>
-            <rect x="86" y="148" width="23" height="5" fill="#ffb8cd"/>
-
-            <!-- HATI DI DADA -->
-            <g class="robot-heart">
-              <path d="M80 130
-                       L68 119
-                       Q62 111 70 108
-                       Q77 105 80 113
-                       Q84 105 91 108
-                       Q99 112 92 120Z"
-                    fill="#ff547b"/>
-              <path d="M72 112L77 112L79 115"
-                    stroke="#ffc3d4"
-                    stroke-width="2"
-                    fill="none"/>
-            </g>
-
-          </svg>
-
-        </div>
-
-        <!-- HATI TERBANG -->
-        <svg class="flying-heart"
-             viewBox="0 0 40 40"
-             xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 35L5 20Q-1 9 9 5Q16 2 20 12Q25 2 33 5Q43 12 35 21Z"/>
+        <!-- Flying heart -->
+        <svg class="flying-heart" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 28C12 24 2 17 2 10C2 2 12 0 16 8C21 0 30 2 30 10C30 17 20 24 16 28Z" fill="#ee648f"/>
+          <path d="M9 9Q11 5 14 8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
         </svg>
 
       </div>
@@ -1051,10 +907,7 @@ footer {
         kamuu lahirr yaaa sayangg
       </p>
 
-      <div class="pin-display" id="pinDisplay">
-        <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span>
-      </div>
+      <div class="pin-display" id="pinDisplay"></div>
 
       <div class="keypad">
         <button onclick="pressPin('1')">1</button>
@@ -1066,9 +919,9 @@ footer {
         <button onclick="pressPin('7')">7</button>
         <button onclick="pressPin('8')">8</button>
         <button onclick="pressPin('9')">9</button>
-        <button onclick="clearPin()">C</button>
-        <button onclick="pressPin('0')">0</button>
-        <button onclick="deletePin()">⌫</button>
+        <button class="special" onclick="clearPin()">C</button>
+        <button class="special" onclick="pressPin('0')">0</button>
+        <button class="special" onclick="deletePin()">⌫</button>
       </div>
 
       <p class="pin-error" id="pinError"></p>
@@ -1080,16 +933,23 @@ footer {
 <!-- COUNTDOWN -->
 
 <div id="countdownScreen" class="hidden">
+
   <div class="countdown-card">
 
-    <div class="countdown-crown">👑</div>
+    <svg class="crown-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 20L19 31L31 10L45 31L56 20L50 49H14Z" fill="#f3c96e" stroke="#d6ae58" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M15 52H49" stroke="#d6ae58" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="8" cy="17" r="5" fill="#ed9bb7"/>
+      <circle cx="31" cy="8" r="5" fill="#ed9bb7"/>
+      <circle cx="56" cy="17" r="5" fill="#ed9bb7"/>
+    </svg>
 
     <h2 class="countdown-title">
-      Yahhhh beyuuummm bisaaa sayanagg di bukaaa naa 🥺
+      Yahhhh beyuuummm bisaaa sayanagg di bukaaa naa
     </h2>
 
     <p class="countdown-description">
-      tungguu ultahh kamuu yaaa sayangg 🤍<br>
+      tungguu ultahh kamuu yaaa sayangg<br>
       ada sesuatu yang sudah menunggu kamu di sini.
     </p>
 
@@ -1111,10 +971,15 @@ footer {
       </div>
 
       <div class="countdown-unit">
-        <strong id="seconds">00</strong>
-        <span>DETIK</span>
+        <strong id="minutes">00</strong>
+        <span>MENIT</span>
       </div>
 
+    </div>
+
+    <div class="countdown-unit" style="max-width:100px;margin:10px auto 0">
+      <strong id="seconds">00</strong>
+      <span>DETIK</span>
     </div>
 
     <p class="countdown-date">17 AGUSTUS 2027 ♡</p>
@@ -1129,7 +994,13 @@ footer {
 
   <header class="hero">
 
-    <div class="hero-crown">👑</div>
+    <svg class="hero-crown" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 20L19 31L31 10L45 31L56 20L50 49H14Z" fill="#f3c96e" stroke="#d6ae58" stroke-width="2"/>
+      <path d="M15 52H49" stroke="#d6ae58" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="8" cy="17" r="5" fill="#ed9bb7"/>
+      <circle cx="31" cy="8" r="5" fill="#ed9bb7"/>
+      <circle cx="56" cy="17" r="5" fill="#ed9bb7"/>
+    </svg>
 
     <p class="hero-label">A VERY SPECIAL DAY</p>
 
@@ -1140,11 +1011,10 @@ footer {
 
     <p class="hero-subtitle">
       harii iniii adalaahh harii kamuuu,<br>
-      semogaaa semuaaa hal baikk datangg ke kamuuu 🤍
+      semogaaa semuaaa hal baikk datangg ke kamuuu
     </p>
 
     <div class="hero-divider"></div>
-
     <p class="scroll-hint">SCROLL DOWN TO SEE YOUR GIFT ↓</p>
 
   </header>
@@ -1168,10 +1038,9 @@ footer {
       <div class="letter-bottom">with love, from me ♡</div>
 
     </div>
-
   </section>
 
-  <!-- PHOTO BOOK -->
+  <!-- ONE UNIFIED PHOTO BOOK -->
 
   <section class="section" id="memories">
 
@@ -1186,14 +1055,16 @@ footer {
       semoga kenangan kecil ini tetap jadi sesuatu yang indah.
     </p>
 
-    <h3 class="photo-group-title">♡ Her Little Moments ♡</h3>
-    <div class="photo-grid" id="herPhotos"></div>
+    <div class="photobook">
 
-    <h3 class="photo-group-title">♡ My Little Moments ♡</h3>
-    <div class="photo-grid" id="myPhotos"></div>
+      <div class="photobook-header">
+        <h3>Our Beautiful Memories</h3>
+        <p>17 LITTLE PIECES OF MEMORIES ♡</p>
+      </div>
 
-    <h3 class="photo-group-title">♡ One More Memory ♡</h3>
-    <div class="photo-grid" id="bonusPhotos"></div>
+      <div class="photo-grid" id="photoGrid"></div>
+
+    </div>
 
   </section>
 
@@ -1201,7 +1072,15 @@ footer {
 
   <section class="final-section">
 
-    <div class="final-flower">🌷</div>
+    <svg class="final-flower" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#f3a6c0">
+        <ellipse cx="32" cy="15" rx="9" ry="15"/>
+        <ellipse cx="32" cy="49" rx="9" ry="15"/>
+        <ellipse cx="15" cy="32" rx="15" ry="9"/>
+        <ellipse cx="49" cy="32" rx="15" ry="9"/>
+      </g>
+      <circle cx="32" cy="32" r="10" fill="#f4ce75"/>
+    </svg>
 
     <h2 class="final-title">
       selamattt ulanggg tauunnnn<br>
@@ -1223,155 +1102,158 @@ footer {
 <!-- PHOTO MODAL -->
 
 <div id="photoModal" onclick="closePhoto()">
-
   <button class="modal-close" onclick="closePhoto()">×</button>
-
   <img id="modalImage" src="" alt="Memory">
-
 </div>
 
 <script>
 
-/* ======================================
+/* ====================================
    1. WEBSITE CONFIGURATION
-====================================== */
+==================================== */
+
+// TRUE  = PREVIEW, bisa melihat isi website.
+// FALSE = LOCK, wajib PIN dan menunggu tanggal ulang tahun.
 
 const PREVIEW = true;
 
-// GANTI dengan tanggal lahir dia.
-// Format DDMMYYYY.
+// MASUKKAN PIN TANGGAL LAHIR DIA DI SINI.
+// Contoh 6 digit: 170810
+// Ganti dengan tanggal lahir sebenarnya.
 
-const BIRTHDAY_PIN = "170812";
+const BIRTHDAY_PIN = "GANTI_PIN";
 
-// 17 Agustus 2027, pukul 00.00 WIB.
+// Jumlah digit PIN otomatis mengikuti isi BIRTHDAY_PIN.
+const PIN_LENGTH = BIRTHDAY_PIN.length;
 
+// Target pembukaan: 17 Agustus 2027 pukul 00.00 WIB.
 const TARGET_DATE = new Date("2027-08-17T00:00:00+07:00");
 
 let currentPin = "";
+let countdownInterval = null;
 
-/* ======================================
+/* ====================================
    2. DECORATIONS
-====================================== */
+==================================== */
 
 const decor = document.getElementById("decor");
 
-for (let i = 0; i < 23; i++) {
-
-  const heart = document.createElement("span");
-
-  heart.className = "floating-heart";
-  heart.textContent = "♡";
-
-  heart.style.left = Math.random() * 100 + "%";
-  heart.style.top = Math.random() * 100 + "%";
-  heart.style.fontSize = (12 + Math.random() * 18) + "px";
-  heart.style.animationDelay = Math.random() * 5 + "s";
-
+for(let i=0;i<23;i++){
+  const heart=document.createElement("span");
+  heart.className="floating-heart";
+  heart.textContent="♡";
+  heart.style.left=Math.random()*100+"%";
+  heart.style.top=Math.random()*100+"%";
+  heart.style.fontSize=(12+Math.random()*18)+"px";
+  heart.style.animationDelay=Math.random()*5+"s";
   decor.appendChild(heart);
 }
 
-for (let i = 0; i < 35; i++) {
-
-  const star = document.createElement("span");
-
-  star.className = "sparkle";
-
-  star.style.left = Math.random() * 100 + "%";
-  star.style.top = Math.random() * 100 + "%";
-  star.style.animationDelay = Math.random() * 3 + "s";
-
+for(let i=0;i<35;i++){
+  const star=document.createElement("span");
+  star.className="sparkle";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.animationDelay=Math.random()*3+"s";
   decor.appendChild(star);
 }
 
-/* ======================================
-   3. OPENING ENVELOPE
-====================================== */
+/* ====================================
+   3. OPENING
+==================================== */
 
-function openEnvelope() {
+function openEnvelope(){
 
-  const envelope = document.getElementById("envelope");
-
+  const envelope=document.getElementById("envelope");
   envelope.classList.add("open");
 
-  setTimeout(() => {
-
+  setTimeout(()=>{
     document.getElementById("opening").classList.add("hide");
-
     document.getElementById("pinScreen").classList.add("show");
-
-  }, 900);
-
-}
-
-/* ======================================
-   4. PIN SYSTEM
-====================================== */
-
-function updatePinDisplay() {
-
-  const dots = document.querySelectorAll("#pinDisplay span");
-
-  dots.forEach((dot, index) => {
-
-    dot.classList.toggle("filled", index < currentPin.length);
-
-  });
+  },900);
 
 }
 
-function pressPin(number) {
+/* ====================================
+   4. PIN DISPLAY
+==================================== */
 
-  if (currentPin.length >= 8) return;
+function initializePin(){
 
-  currentPin += number;
+  const display=document.getElementById("pinDisplay");
+  display.innerHTML="";
 
-  updatePinDisplay();
-
-  if (currentPin.length === 8) {
-
-    setTimeout(checkPin, 250);
-
+  for(let i=0;i<PIN_LENGTH;i++){
+    const dot=document.createElement("span");
+    display.appendChild(dot);
   }
 
 }
 
-function deletePin() {
+function updatePinDisplay(){
 
-  currentPin = currentPin.slice(0, -1);
+  const dots=document.querySelectorAll("#pinDisplay span");
 
-  updatePinDisplay();
-
-  document.getElementById("pinError").textContent = "";
-
-}
-
-function clearPin() {
-
-  currentPin = "";
-
-  updatePinDisplay();
-
-  document.getElementById("pinError").textContent = "";
+  dots.forEach((dot,index)=>{
+    dot.classList.toggle("filled",index<currentPin.length);
+  });
 
 }
 
-function checkPin() {
+function pressPin(number){
 
-  const correctPin = BIRTHDAY_PIN.trim();
+  if(currentPin.length>=PIN_LENGTH)return;
 
-  const validConfiguredPin = /^\d{8}$/.test(correctPin);
+  currentPin+=number;
+  updatePinDisplay();
+
+  document.getElementById("pinError").textContent="";
+
+  if(currentPin.length===PIN_LENGTH){
+    setTimeout(checkPin,250);
+  }
+
+}
+
+function deletePin(){
+
+  currentPin=currentPin.slice(0,-1);
+  updatePinDisplay();
+
+  document.getElementById("pinError").textContent="";
+
+}
+
+function clearPin(){
+
+  currentPin="";
+  updatePinDisplay();
+
+  document.getElementById("pinError").textContent="";
+
+}
+
+/* ====================================
+   5. CHECK PIN
+==================================== */
+
+function checkPin(){
+
+  const correctPin=BIRTHDAY_PIN.trim();
+
+  // Preview: menerima PIN sesuai jumlah digit.
+  // Lock: hanya menerima PIN yang benar.
 
   const isCorrect = PREVIEW
-    ? currentPin.length === 8
-    : validConfiguredPin && currentPin === correctPin;
+    ? currentPin.length===PIN_LENGTH
+    : /^\d{6}$|^\d{8}$/.test(correctPin) && currentPin===correctPin;
 
-  if (!isCorrect) {
+  if(!isCorrect){
 
-    document.getElementById("pinError").textContent =
+    document.getElementById("pinError").textContent=
       "PIN-nyaa belum benerr sayanggg, coba lagiii yaaa ♡";
 
-    currentPin = "";
-
+    currentPin="";
     updatePinDisplay();
 
     return;
@@ -1380,41 +1262,48 @@ function checkPin() {
 
   document.getElementById("pinScreen").classList.remove("show");
 
-  setTimeout(() => {
+  setTimeout(()=>{
 
-    if (PREVIEW || Date.now() >= TARGET_DATE.getTime()) {
-
+    if(PREVIEW){
       showMainPage();
-
-    } else {
-
+    }else if(Date.now()>=TARGET_DATE.getTime()){
+      showMainPage();
+    }else{
       showCountdown();
-
     }
 
-  }, 650);
+  },650);
 
 }
 
-/* ======================================
-   5. COUNTDOWN
-====================================== */
+/* ====================================
+   6. COUNTDOWN
+==================================== */
 
-function showCountdown() {
+function showCountdown(){
 
   document.getElementById("countdownScreen").classList.remove("hidden");
 
   updateCountdown();
 
+  if(countdownInterval){
+    clearInterval(countdownInterval);
+  }
+
+  countdownInterval=setInterval(updateCountdown,1000);
+
 }
 
-function updateCountdown() {
+function updateCountdown(){
 
-  const now = new Date();
+  const now=new Date();
+  const target=TARGET_DATE;
 
-  let remaining = TARGET_DATE.getTime() - now.getTime();
+  let remaining=target.getTime()-now.getTime();
 
-  if (remaining <= 0) {
+  if(remaining<=0){
+
+    clearInterval(countdownInterval);
 
     document.getElementById("countdownScreen").classList.add("hidden");
 
@@ -1424,192 +1313,177 @@ function updateCountdown() {
 
   }
 
-  let cursor = new Date(now);
+  // Menghitung bulan kalender secara akurat.
 
-  let months = 0;
+  let cursor=new Date(now);
+  let months=0;
 
-  while (months < 120) {
+  while(months<120){
 
-    const next = new Date(cursor);
+    const next=new Date(cursor);
 
-    next.setMonth(next.getMonth() + 1);
+    next.setMonth(next.getMonth()+1);
 
-    if (next.getTime() > TARGET_DATE.getTime()) break;
+    if(next.getTime()>target.getTime())break;
 
-    cursor = next;
-
+    cursor=next;
     months++;
 
   }
 
-  remaining = TARGET_DATE.getTime() - cursor.getTime();
+  remaining=target.getTime()-cursor.getTime();
 
-  const days = Math.floor(remaining / 86400000);
+  const days=Math.floor(remaining/86400000);
+  remaining%=86400000;
 
-  remaining %= 86400000;
+  const hours=Math.floor(remaining/3600000);
+  remaining%=3600000;
 
-  const hours = Math.floor(remaining / 3600000);
+  const minutes=Math.floor(remaining/60000);
+  remaining%=60000;
 
-  remaining %= 3600000;
+  const seconds=Math.floor(remaining/1000);
 
-  const seconds = Math.floor(remaining / 1000) % 60;
-
-  document.getElementById("months").textContent =
-    String(months).padStart(2, "0");
-
-  document.getElementById("days").textContent =
-    String(days).padStart(2, "0");
-
-  document.getElementById("hours").textContent =
-    String(hours).padStart(2, "0");
-
-  document.getElementById("seconds").textContent =
-    String(seconds).padStart(2, "0");
+  document.getElementById("months").textContent=String(months).padStart(2,"0");
+  document.getElementById("days").textContent=String(days).padStart(2,"0");
+  document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
 
 }
 
-setInterval(updateCountdown, 1000);
+/* ====================================
+   7. MAIN PAGE
+==================================== */
 
-/* ======================================
-   6. SHOW MAIN PAGE
-====================================== */
-
-function showMainPage() {
+function showMainPage(){
 
   document.getElementById("countdownScreen").classList.add("hidden");
-
   document.getElementById("pinScreen").classList.remove("show");
 
-  document.getElementById("mainPage").style.display = "block";
+  document.getElementById("mainPage").style.display="block";
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo({top:0,behavior:"smooth"});
 
   createPhotoBook();
 
 }
 
-/* ======================================
-   7. PHOTO BOOK
-====================================== */
+/* ====================================
+   8. PHOTO BOOK
+==================================== */
 
-function createPhotoCard(number, caption, container) {
+function createPhotoCard(number){
 
-  const figure = document.createElement("figure");
+  const figure=document.createElement("figure");
 
-  figure.className = "photo-card";
+  figure.className="photo-card";
 
   figure.style.setProperty(
     "--rotate",
-    (Math.random() * 4 - 2) + "deg"
+    (Math.random()*4-2)+"deg"
   );
 
-  const img = document.createElement("img");
+  const img=document.createElement("img");
 
-  img.src = `photo${number}.jpg`;
+  img.src=`photo${number}.jpg`;
+  img.alt=`Memory ${number}`;
+  img.loading="lazy";
 
-  img.alt = caption;
+  img.onerror=function(){
 
-  img.loading = "lazy";
+    figure.classList.add("broken");
 
-  img.onerror = function() {
+    const placeholder=document.createElement("span");
 
-    this.style.visibility = "hidden";
+    placeholder.textContent="Photo "+number;
 
-    this.parentElement.style.background =
-      "linear-gradient(145deg,#fff0f5,#ffe9c8)";
+    figure.insertBefore(placeholder,img);
 
-    this.parentElement.style.minHeight = "130px";
+    img.remove();
 
   };
 
-  img.onclick = function() {
+  img.onclick=function(event){
 
-    if (this.complete && this.naturalWidth > 0) {
+    event.stopPropagation();
 
+    if(this.complete&&this.naturalWidth>0){
       openPhoto(this.src);
-
     }
 
   };
 
-  const captionElement = document.createElement("figcaption");
+  figure.onclick=function(){
 
-  captionElement.textContent = caption;
+    const image=figure.querySelector("img");
+
+    if(image&&image.naturalWidth>0){
+      openPhoto(image.src);
+    }
+
+  };
+
+  const caption=document.createElement("figcaption");
+
+  caption.textContent="A little memory ♡";
 
   figure.appendChild(img);
+  figure.appendChild(caption);
 
-  figure.appendChild(captionElement);
-
-  container.appendChild(figure);
-
-}
-
-function createPhotoBook() {
-
-  const her = document.getElementById("herPhotos");
-
-  const mine = document.getElementById("myPhotos");
-
-  const bonus = document.getElementById("bonusPhotos");
-
-  if (her.children.length > 0) return;
-
-  for (let i = 1; i <= 10; i++) {
-
-    createPhotoCard(i, "Her Little Moment ♡", her);
-
-  }
-
-  for (let i = 11; i <= 16; i++) {
-
-    createPhotoCard(i, "My Little Moment ♡", mine);
-
-  }
-
-  createPhotoCard(17, "One More Memory ♡", bonus);
+  document.getElementById("photoGrid").appendChild(figure);
 
 }
 
-/* ======================================
-   8. PHOTO VIEWER
-====================================== */
+function createPhotoBook(){
 
-function openPhoto(src) {
+  const grid=document.getElementById("photoGrid");
 
-  document.getElementById("modalImage").src = src;
+  if(grid.children.length>0)return;
+
+  // Semua 17 foto berada dalam SATU photobook.
+
+  for(let i=1;i<=17;i++){
+    createPhotoCard(i);
+  }
+
+}
+
+/* ====================================
+   9. PHOTO VIEWER
+==================================== */
+
+function openPhoto(src){
+
+  document.getElementById("modalImage").src=src;
 
   document.getElementById("photoModal").classList.add("show");
 
 }
 
-function closePhoto() {
+function closePhoto(){
 
   document.getElementById("photoModal").classList.remove("show");
 
 }
 
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown",function(event){
 
-  if (event.key === "Escape") closePhoto();
+  if(event.key==="Escape"){
+    closePhoto();
+  }
 
 });
 
-/* ======================================
-   9. INITIALIZATION
-====================================== */
+/* ====================================
+   10. INITIALIZATION
+==================================== */
 
-if (PREVIEW) {
+initializePin();
 
-  console.log("Birthday website: PREVIEW MODE");
-
-} else {
-
-  console.log("Birthday website: LOCK MODE");
-
-}
+console.log("Birthday Website Initialized");
+console.log("Preview:",PREVIEW);
+console.log("PIN digits:",PIN_LENGTH);
 
 </script>
 
