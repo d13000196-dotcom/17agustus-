@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffe5ef">
-<title>Happy Birthday Sayang ♡</title>
+<title>happyyy birthdayyyy mpittttt cantiii♡</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,15 +18,15 @@
   --pink-light:#fff0f5;
   --yellow:#ffe6a1;
   --cream:#fffaf0;
+  --white:#fff;
   --text:#87566c;
   --gold:#d6ae58;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+* { box-sizing:border-box;margin:0;padding:0; }
+html { scroll-behavior:smooth; }
 
-html{scroll-behavior:smooth}
-
-body{
+body {
   min-height:100vh;
   font-family:'Quicksand',sans-serif;
   background:#fff8f7;
@@ -34,10 +34,12 @@ body{
   overflow-x:hidden;
 }
 
-button{font-family:inherit;cursor:pointer;border:0}
-.hidden{display:none!important}
+button { font-family:inherit;cursor:pointer;border:none; }
+.hidden { display:none!important; }
 
-.bg-decoration{
+/* BACKGROUND */
+
+.bg-decoration {
   position:fixed;
   inset:0;
   overflow:hidden;
@@ -45,14 +47,19 @@ button{font-family:inherit;cursor:pointer;border:0}
   z-index:0;
 }
 
-.floating-heart{
+.floating-heart {
   position:absolute;
   color:#efabc4;
   opacity:.5;
   animation:float 7s ease-in-out infinite;
 }
 
-.sparkle{
+@keyframes float {
+  0%,100% { transform:translateY(0) rotate(0); }
+  50% { transform:translateY(-22px) rotate(12deg); }
+}
+
+.sparkle {
   position:absolute;
   width:5px;
   height:5px;
@@ -62,22 +69,26 @@ button{font-family:inherit;cursor:pointer;border:0}
   animation:twinkle 2s infinite alternate;
 }
 
-@keyframes float{
-  0%,100%{transform:translateY(0) rotate(0)}
-  50%{transform:translateY(-22px) rotate(12deg)}
+@keyframes twinkle {
+  from { opacity:.2;transform:scale(.6); }
+  to { opacity:1;transform:scale(1.5); }
 }
 
-@keyframes twinkle{
-  from{opacity:.2;transform:scale(.6)}
-  to{opacity:1;transform:scale(1.5)}
+/* SVG */
+
+.svg-icon {
+  display:inline-block;
+  width:1em;
+  height:1em;
+  vertical-align:middle;
 }
 
 /* OPENING */
 
-#opening{
+#opening {
   position:fixed;
   inset:0;
-  z-index:30;
+  z-index:20;
   display:grid;
   place-items:center;
   background:
@@ -87,22 +98,25 @@ button{font-family:inherit;cursor:pointer;border:0}
   transition:opacity .8s,visibility .8s;
 }
 
-#opening.hide{
+#opening.hide {
   opacity:0;
   visibility:hidden;
   pointer-events:none;
 }
 
-.opening-content{text-align:center;padding:20px}
+.opening-content { text-align:center;padding:20px; }
 
-.opening-subtitle{
+.opening-subtitle {
   font-size:12px;
   letter-spacing:4px;
   color:#bc8297;
   margin-bottom:34px;
+  text-transform:uppercase;
 }
 
-.envelope{
+/* ENVELOPE */
+
+.envelope {
   width:220px;
   height:150px;
   position:relative;
@@ -110,20 +124,23 @@ button{font-family:inherit;cursor:pointer;border:0}
   cursor:pointer;
   filter:drop-shadow(0 12px 16px #d9a5b74a);
   transition:transform .3s;
+  perspective:700px;
 }
 
-.envelope:hover{transform:translateY(-8px) rotate(-2deg)}
+.envelope:hover { transform:translateY(-6px) rotate(-2deg); }
 
-.envelope-body{
+.envelope-body {
   position:absolute;
   inset:0;
   background:#f5b9ce;
   border:2px solid #e99bb7;
   border-radius:9px;
   overflow:hidden;
+  z-index:3;
 }
 
-.envelope-body:before,.envelope-body:after{
+.envelope-body::before,
+.envelope-body::after {
   content:"";
   position:absolute;
   bottom:-48px;
@@ -134,12 +151,12 @@ button{font-family:inherit;cursor:pointer;border:0}
   transform:rotate(45deg);
 }
 
-.envelope-body:before{left:-78px}
-.envelope-body:after{right:-78px}
+.envelope-body::before { left:-78px; }
+.envelope-body::after { right:-78px; }
 
-.envelope-flap{
+.envelope-flap {
   position:absolute;
-  z-index:3;
+  z-index:5;
   top:0;
   left:0;
   width:0;
@@ -149,11 +166,10 @@ button{font-family:inherit;cursor:pointer;border:0}
   border-top:85px solid #ec9fba;
   transform-origin:top;
   transition:transform .7s;
+  backface-visibility:hidden;
 }
 
-.envelope.open .envelope-flap{transform:rotateX(180deg)}
-
-.envelope-letter{
+.envelope-letter {
   position:absolute;
   z-index:2;
   left:22px;
@@ -166,43 +182,98 @@ button{font-family:inherit;cursor:pointer;border:0}
   place-items:center;
   font-family:'Playfair Display',serif;
   color:#d47f9e;
-  transition:transform .7s;
+  font-size:17px;
+  opacity:0;
+  transition:transform .7s,opacity .4s;
 }
 
-.envelope.open .envelope-letter{transform:translateY(-75px)}
+.envelope.open .envelope-letter {
+  opacity:1;
+  transform:translateY(-75px);
+}
 
-.envelope-heart{
+.envelope.open .envelope-flap { transform:rotateX(180deg); }
+.envelope.open .envelope-body { overflow:visible; }
+
+.envelope-heart {
   position:absolute;
-  z-index:5;
+  z-index:6;
   left:50%;
   top:58%;
   transform:translate(-50%,-50%);
-  color:#d9799d;
-  font-size:26px;
+  font-size:25px;
+  color:#fff;
+  transition:opacity .3s;
 }
 
-.opening-title{
+.envelope.open .envelope-heart { opacity:0; }
+
+.opening-title {
   font-family:'Playfair Display',serif;
   font-size:clamp(28px,7vw,42px);
   color:#c87897;
   margin-bottom:10px;
 }
 
-.opening-hint{
+.opening-hint {
   font-size:12px;
   letter-spacing:2px;
   color:#b48b9c;
   animation:pulse 1.5s infinite;
 }
 
-@keyframes pulse{50%{opacity:.45}}
+@keyframes pulse { 50% { opacity:.45; } }
 
-/* PIN */
+/* FLOWER BURST */
 
-#pinScreen{
+.flower-burst {
   position:fixed;
   inset:0;
-  z-index:20;
+  z-index:100;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.burst-flower {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:var(--size);
+  height:var(--size);
+  animation:flowerBloom 1.65s cubic-bezier(.16,.8,.3,1) forwards;
+  animation-delay:var(--delay);
+  transform:translate(-50%,-50%) scale(0);
+  filter:drop-shadow(0 3px 5px #d99bb655);
+}
+
+@keyframes flowerBloom {
+  0% {
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.1) rotate(0deg);
+  }
+  25% { opacity:1; }
+  65% {
+    opacity:1;
+    transform:translate(
+      calc(-50% + var(--x)),
+      calc(-50% + var(--y))
+    ) scale(1.15) rotate(var(--rotation));
+  }
+  100% {
+    opacity:0;
+    transform:translate(
+      calc(-50% + var(--x)),
+      calc(-50% + var(--y))
+    ) scale(.65) rotate(calc(var(--rotation) + 100deg));
+  }
+}
+
+/* PIN SCREEN */
+
+#pinScreen {
+  position:fixed;
+  inset:0;
+  z-index:15;
   background:#fff9f5;
   display:grid;
   place-items:center;
@@ -212,10 +283,13 @@ button{font-family:inherit;cursor:pointer;border:0}
   transition:.6s;
 }
 
-#pinScreen.show{opacity:1;visibility:visible}
+#pinScreen.show {
+  opacity:1;
+  visibility:visible;
+}
 
-.pin-card{
-  width:min(100%,360px);
+.pin-card {
+  width:min(100%,370px);
   background:#fff0f5;
   border:2px solid #e9a5bc;
   border-radius:20px;
@@ -224,7 +298,7 @@ button{font-family:inherit;cursor:pointer;border:0}
   text-align:center;
 }
 
-.pin-top{
+.pin-top {
   background:#f3b6ca;
   padding:13px 17px;
   display:flex;
@@ -236,245 +310,356 @@ button{font-family:inherit;cursor:pointer;border:0}
   letter-spacing:2px;
 }
 
-.pin-dots{display:flex;gap:5px}
-.pin-dots span{
-  width:7px;height:7px;
+.pin-dots { display:flex;gap:5px; }
+
+.pin-dots span {
+  width:8px;
+  height:8px;
   border-radius:50%;
   background:#ffeaf1;
 }
 
-.pin-body{padding:20px 22px 25px}
+.pin-body { padding:22px 22px 27px; }
 
-/* ANIMATED PIXEL ROBOT */
+/* CAT ROBOT */
 
-.robot-container{
-  width:145px;
-  height:165px;
-  margin:0 auto 10px;
+.robot-stage {
+  width:190px;
+  height:174px;
+  margin:0 auto 12px;
   position:relative;
-  overflow:visible;
 }
 
-.robot{
-  width:145px;
-  height:160px;
-  overflow:visible;
-  animation:robotFloat 3s ease-in-out infinite;
-}
-
-@keyframes robotFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-8px)}
-}
-
-.robot-eye{
-  transform-origin:center;
-  animation:blink 4s infinite;
-}
-
-@keyframes blink{
-  0%,45%,49%,100%{transform:scaleY(1)}
-  47%{transform:scaleY(.08)}
-}
-
-.robot-arm-left{
-  transform-origin:38px 113px;
-  animation:waveLeft 2s ease-in-out infinite;
-}
-
-.robot-arm-right{
-  transform-origin:107px 113px;
-  animation:waveRight 2.5s ease-in-out infinite;
-}
-
-@keyframes waveLeft{
-  0%,100%{transform:rotate(0)}
-  50%{transform:rotate(-18deg)}
-}
-
-@keyframes waveRight{
-  0%,100%{transform:rotate(0)}
-  50%{transform:rotate(12deg)}
-}
-
-.flying-heart{
+.cat-robot {
+  width:158px;
+  height:166px;
   position:absolute;
-  right:-5px;
-  top:8px;
+  left:10px;
+  top:0;
+  overflow:visible;
+  animation:catFloat 3s ease-in-out infinite;
+}
+
+@keyframes catFloat {
+  0%,100% { transform:translateY(0) rotate(-2deg); }
+  50% { transform:translateY(-8px) rotate(2deg); }
+}
+
+.cat-tail {
+  transform-origin:137px 144px;
+  animation:catTail 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes catTail {
+  from { transform:rotate(-12deg); }
+  to { transform:rotate(17deg); }
+}
+
+.cat-ear-left {
+  transform-origin:42px 42px;
+  animation:catEar 3s ease-in-out infinite;
+}
+
+.cat-ear-right {
+  transform-origin:138px 42px;
+  animation:catEar 3s ease-in-out infinite .3s;
+}
+
+@keyframes catEar {
+  0%,85%,100% { transform:rotate(0); }
+  90% { transform:rotate(-9deg); }
+  95% { transform:rotate(5deg); }
+}
+
+.cat-eye {
+  transform-origin:center;
+  animation:catBlink 4s infinite;
+}
+
+@keyframes catBlink {
+  0%,43%,47%,100% { transform:scaleY(1); }
+  45% { transform:scaleY(.08); }
+}
+
+.cat-paw {
+  transform-origin:center;
+  animation:catWave 2s ease-in-out infinite alternate;
+}
+
+@keyframes catWave {
+  from { transform:rotate(-8deg); }
+  to { transform:rotate(12deg); }
+}
+
+.cat-heart {
+  position:absolute;
   width:31px;
   height:31px;
-  animation:heartFly 2.6s ease-in-out infinite;
+  right:0;
+  top:78px;
+  animation:heartFly 2.8s ease-in-out infinite;
 }
 
-@keyframes heartFly{
-  0%{transform:translate(0,15px) scale(.6) rotate(-15deg);opacity:0}
-  20%{opacity:1}
-  60%{transform:translate(20px,-24px) scale(1.1) rotate(15deg);opacity:1}
-  100%{transform:translate(30px,-45px) scale(.7);opacity:0}
+@keyframes heartFly {
+  0% {
+    transform:translate(0,0) rotate(-10deg) scale(.8);
+    opacity:0;
+  }
+  20% { opacity:1; }
+  55% { transform:translate(15px,-20px) rotate(12deg) scale(1.1); }
+  100% {
+    transform:translate(35px,-48px) rotate(20deg) scale(.65);
+    opacity:0;
+  }
 }
 
-.pin-message{
+.robot-shadow {
+  position:absolute;
+  bottom:2px;
+  left:56px;
+  width:65px;
+  height:9px;
+  border-radius:50%;
+  background:#e9b2c45c;
+  animation:shadowPulse 3s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  50% { transform:scale(.75);opacity:.4; }
+}
+
+.pin-message {
   font-size:13px;
-  line-height:1.8;
+  line-height:1.9;
   font-weight:700;
   color:#a75e7b;
-  margin-bottom:18px;
+  margin-bottom:19px;
 }
 
-.pin-display{
+.pin-display {
   display:flex;
   justify-content:center;
-  gap:10px;
-  margin-bottom:20px;
+  gap:12px;
+  margin-bottom:22px;
 }
 
-.pin-display span{
-  width:12px;
-  height:12px;
+.pin-display span {
+  width:13px;
+  height:13px;
   border-radius:50%;
   border:2px solid #d88da9;
   background:white;
   transition:.2s;
 }
 
-.pin-display span.filled{background:#d88da9}
+.pin-display span.filled {
+  background:#d88da9;
+  transform:scale(1.12);
+}
 
-.keypad{
+.keypad {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:10px;
-  max-width:245px;
+  max-width:270px;
   margin:auto;
 }
 
-.keypad button{
-  height:49px;
-  border-radius:10px;
-  background:white;
+.keypad button {
+  height:53px;
+  border-radius:11px;
+  background:#fff;
   color:#a55d79;
-  font-size:17px;
+  font-size:18px;
   font-weight:800;
   border:1px solid #f0bfd0;
-  box-shadow:0 3px 0 #e8b4c6;
-  transition:.15s;
+  box-shadow:0 4px 0 #e8b4c6;
+  transition:transform .15s,box-shadow .15s;
 }
 
-.keypad button:active{
-  transform:translateY(3px);
+.keypad button:active {
+  transform:translateY(4px);
   box-shadow:none;
 }
 
-.keypad .special{
+.keypad button:disabled {
+  opacity:.55;
+  cursor:default;
+}
+
+.keypad .special {
   background:#ffe4ad;
   border-color:#e8ce8c;
   color:#9c7740;
 }
 
-.pin-error{
-  min-height:23px;
-  margin-top:15px;
+.pin-error {
+  min-height:22px;
+  margin-top:17px;
   font-size:11px;
   color:#c75f7f;
   font-weight:700;
 }
 
-/* COUNTDOWN */
+/* =====================================
+   NEW: BIRTHDAY COUNTDOWN POPUP
+===================================== */
 
-#countdownScreen{
-  min-height:100vh;
+#birthdayPopup {
+  position:fixed;
+  inset:0;
+  z-index:60;
+  display:none;
+  place-items:center;
+  padding:20px;
+  background:rgba(105,62,79,.35);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
+
+#birthdayPopup.show {
+  display:grid;
+  animation:popupFade .3s ease;
+}
+
+@keyframes popupFade {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+.birthday-popup-card {
+  width:min(100%,350px);
+  padding:27px 20px 23px;
+  border-radius:23px;
+  background:linear-gradient(145deg,#fffafd,#fff0f5);
+  border:2px solid #efbfd0;
+  box-shadow:0 18px 55px #a85d7b35;
+  text-align:center;
   position:relative;
-  z-index:2;
+  animation:popupAppear .45s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes popupAppear {
+  from {
+    opacity:0;
+    transform:translateY(18px) scale(.92);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+.popup-decoration {
+  width:52px;
+  height:52px;
+  margin:0 auto 13px;
   display:grid;
   place-items:center;
-  padding:25px;
-  background:
-    radial-gradient(circle at top left,#ffe5ef,transparent 45%),
-    radial-gradient(circle at bottom right,#fff0c8,transparent 45%),
-    #fffaf5;
+  border-radius:50%;
+  background:#ffe2ed;
+  color:#d77f9e;
+  font-size:26px;
+  box-shadow:0 5px 15px #e7a9bf45;
 }
 
-.countdown-card{
-  width:min(100%,470px);
-  padding:35px 20px;
-  text-align:center;
-  background:#ffffffc9;
-  border:1px solid #f3c6d5;
-  border-radius:28px;
-  box-shadow:0 15px 45px #d99db32b;
-}
-
-.crown-svg{width:48px;height:48px;margin-bottom:15px}
-
-.countdown-title{
+.popup-title {
   font-family:'Playfair Display',serif;
-  color:#cb7898;
-  font-size:clamp(24px,6vw,34px);
-  line-height:1.5;
-  margin-bottom:10px;
+  font-size:23px;
+  color:#cc7998;
+  margin-bottom:13px;
 }
 
-.countdown-description{
-  font-size:13px;
+.popup-message {
+  font-size:12px;
+  font-weight:700;
   line-height:2;
-  color:#aa7c8d;
-  margin-bottom:25px;
+  color:#98677d;
+  margin-bottom:19px;
 }
 
-.countdown-grid{
+.popup-date-label {
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#bd91a1;
+  margin-bottom:7px;
+}
+
+.popup-date {
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  font-weight:600;
+  color:#d17e9e;
+  margin-bottom:18px;
+}
+
+.countdown-grid {
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:8px;
+  gap:7px;
+  margin-bottom:19px;
 }
 
-.countdown-unit{
-  background:#fff0f5;
-  border:1px solid #f1c4d4;
-  border-radius:13px;
-  padding:15px 4px;
+.countdown-item {
+  padding:12px 3px 10px;
+  background:#fff;
+  border:1px solid #f1ccda;
+  border-radius:12px;
+  box-shadow:0 4px 10px #dca5b41a;
 }
 
-.countdown-unit strong{
+.countdown-number {
   display:block;
-  font-size:clamp(19px,5vw,26px);
-  color:#c66d91;
+  font-size:24px;
   font-weight:800;
+  line-height:1.3;
+  color:#d47e9e;
   font-variant-numeric:tabular-nums;
 }
 
-.countdown-unit span{
+.countdown-label {
   display:block;
   font-size:9px;
-  margin-top:7px;
-  letter-spacing:1px;
-  color:#b88b9d;
-}
-
-.countdown-date{
-  margin-top:23px;
-  color:#d1a35b;
   font-weight:800;
-  letter-spacing:2px;
-  font-size:11px;
+  letter-spacing:1px;
+  color:#b68b9c;
+  margin-top:4px;
 }
 
-.countdown-small{
+.popup-footer {
   font-family:'Playfair Display',serif;
+  font-size:12px;
   font-style:italic;
-  font-size:13px;
-  color:#bb849b;
-  margin-top:19px;
+  color:#c68ba2;
+  margin-bottom:17px;
 }
 
-/* MAIN */
+.popup-close {
+  width:100%;
+  padding:12px 18px;
+  border-radius:30px;
+  color:white;
+  background:linear-gradient(135deg,#f0a9c2,#d77f9e);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  box-shadow:0 5px 12px #d98da944;
+  transition:transform .2s;
+}
 
-#mainPage{
+.popup-close:active { transform:scale(.97); }
+
+/* MAIN PAGE */
+
+#mainPage {
   position:relative;
   z-index:1;
   display:none;
   overflow:hidden;
 }
 
-.hero{
+.hero {
   min-height:90vh;
   display:flex;
   flex-direction:column;
@@ -488,9 +673,14 @@ button{font-family:inherit;cursor:pointer;border:0}
     #fffaf5;
 }
 
-.hero-crown{width:60px;height:60px}
+.hero-crown {
+  width:65px;
+  height:65px;
+  color:#d6ae58;
+  animation:float 4s infinite;
+}
 
-.hero-label{
+.hero-label {
   color:#bd8b9c;
   letter-spacing:4px;
   font-size:10px;
@@ -498,34 +688,34 @@ button{font-family:inherit;cursor:pointer;border:0}
   font-weight:800;
 }
 
-.hero h1{
+.hero h1 {
   font-family:'Playfair Display',serif;
   font-size:clamp(37px,9vw,65px);
   line-height:1.25;
   color:#d77f9e;
 }
 
-.hero h1 span{
+.hero h1 span {
   display:block;
   color:#d5af62;
   font-style:italic;
 }
 
-.hero-subtitle{
+.hero-subtitle {
   font-size:13px;
   margin-top:22px;
   line-height:2;
   color:#ae8192;
 }
 
-.hero-divider{
+.hero-divider {
   width:75px;
   height:2px;
   background:#e9c77e;
   margin-top:28px;
 }
 
-.scroll-hint{
+.scroll-hint {
   margin-top:48px;
   font-size:10px;
   letter-spacing:3px;
@@ -534,32 +724,32 @@ button{font-family:inherit;cursor:pointer;border:0}
 
 /* SECTIONS */
 
-.section{
+.section {
   padding:80px 20px;
   max-width:950px;
   margin:auto;
 }
 
-.section-heading{
+.section-heading {
   text-align:center;
   margin-bottom:35px;
 }
 
-.section-heading small{
+.section-heading small {
   color:#d0a45f;
   font-weight:800;
   font-size:10px;
   letter-spacing:3px;
 }
 
-.section-heading h2{
+.section-heading h2 {
   font-family:'Playfair Display',serif;
   font-size:clamp(27px,6vw,39px);
   color:#cb7898;
   margin-top:10px;
 }
 
-.section-heading p{
+.section-heading p {
   color:#b18a99;
   font-size:12px;
   margin-top:10px;
@@ -567,7 +757,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 
 /* LETTER */
 
-.letter-card{
+.letter-card {
   background:linear-gradient(145deg,#fffdfb,#fff0f5);
   border:1px solid #f0c6d5;
   padding:clamp(23px,6vw,45px);
@@ -576,7 +766,7 @@ button{font-family:inherit;cursor:pointer;border:0}
   position:relative;
 }
 
-.letter-card:before{
+.letter-card::before {
   content:"♡";
   position:absolute;
   right:18px;
@@ -585,7 +775,7 @@ button{font-family:inherit;cursor:pointer;border:0}
   color:#e5adc0;
 }
 
-.letter-top{
+.letter-top {
   text-align:center;
   font-family:'Playfair Display',serif;
   font-style:italic;
@@ -594,7 +784,7 @@ button{font-family:inherit;cursor:pointer;border:0}
   margin-bottom:25px;
 }
 
-.letter-text{
+.letter-text {
   font-size:14px;
   line-height:2.2;
   color:#936b7c;
@@ -602,7 +792,7 @@ button{font-family:inherit;cursor:pointer;border:0}
   overflow-wrap:anywhere;
 }
 
-.letter-bottom{
+.letter-bottom {
   text-align:right;
   font-family:'Playfair Display',serif;
   font-style:italic;
@@ -611,99 +801,147 @@ button{font-family:inherit;cursor:pointer;border:0}
   margin-top:28px;
 }
 
-/* UNIFIED PHOTO BOOK */
+/* PHOTO BOOK */
 
-.photo-intro{
+#memories {
+  max-width:100%;
+  padding:85px 17px;
+  background:
+    radial-gradient(circle at 10% 10%,#eaf7ff,transparent 30%),
+    radial-gradient(circle at 90% 90%,#fff4df,transparent 30%),
+    #fff;
+  position:relative;
+}
+
+#memories::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.5;
+  background-image:radial-gradient(#9cc9df 2px,transparent 2px);
+  background-size:35px 35px;
+  mask-image:linear-gradient(to bottom,black,transparent 95%);
+}
+
+.memories-inner {
+  position:relative;
+  z-index:1;
+  max-width:900px;
+  margin:auto;
+}
+
+.photo-intro {
   text-align:center;
   font-size:12px;
   line-height:2;
-  color:#b08b9a;
+  color:#8da9b8;
   margin-top:-20px;
-  margin-bottom:35px;
+  margin-bottom:38px;
 }
 
-.photobook{
-  background:linear-gradient(145deg,#fffdfb,#fff0f5);
-  border:1px solid #f0c6d5;
-  border-radius:18px;
-  padding:15px;
-  box-shadow:0 12px 35px #d69eb21c;
+.photo-book {
+  background:#ffffffed;
+  border:1px solid #e9f0f3;
+  border-radius:28px;
+  padding:35px 15px;
+  box-shadow:0 15px 45px #a9c8d41c;
+  position:relative;
 }
 
-.photobook-header{
+.photo-book-decoration {
   text-align:center;
-  padding:15px 5px 22px;
-  border-bottom:1px dashed #e8b9ca;
-  margin-bottom:20px;
+  margin-bottom:28px;
 }
 
-.photobook-header h3{
-  font-family:'Playfair Display',serif;
-  font-size:24px;
-  color:#cb7898;
+.photo-book-decoration svg {
+  width:28px;
+  height:28px;
+  color:#91bfd7;
 }
 
-.photobook-header p{
-  font-size:11px;
-  color:#b18a99;
-  margin-top:7px;
-}
-
-.photo-grid{
+.photo-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
+  gap:30px 17px;
+  align-items:start;
 }
 
-.photo-card{
-  background:white;
-  padding:8px 8px 13px;
-  border:1px solid #f1d2dc;
-  box-shadow:0 5px 15px #d79db21c;
-  border-radius:5px;
+.photo-card {
+  position:relative;
+  background:#fff;
+  padding:10px 10px 14px;
+  border-radius:5px 5px 12px 12px;
+  box-shadow:0 9px 22px #a3bdc62a;
   transform:rotate(var(--rotate,0deg));
   transition:transform .3s,box-shadow .3s;
-  cursor:pointer;
-  min-width:0;
 }
 
-.photo-card:hover{
-  transform:translateY(-5px) rotate(0);
-  box-shadow:0 13px 23px #d79db238;
+.photo-card:hover {
+  transform:translateY(-6px) rotate(0deg);
+  box-shadow:0 15px 28px #a3bdc644;
+  z-index:2;
 }
 
-.photo-card img{
+.photo-tape {
+  position:absolute;
+  width:58%;
+  height:20px;
+  top:-10px;
+  left:21%;
+  z-index:3;
+  background:#8bd0edb8;
+  transform:rotate(-4deg);
+  clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
+}
+
+.photo-card:nth-child(even) .photo-tape {
+  transform:rotate(4deg);
+}
+
+.photo-card img {
   display:block;
   width:100%;
   aspect-ratio:4/5;
   object-fit:cover;
   background:#fff0f5;
   border-radius:3px;
+  cursor:zoom-in;
 }
 
-.photo-card figcaption{
+.photo-card figcaption {
   text-align:center;
-  color:#bd8299;
+  color:#759bad;
   font-family:'Playfair Display',serif;
   font-style:italic;
-  font-size:12px;
-  margin-top:10px;
+  font-size:13px;
+  margin-top:12px;
 }
 
-.photo-card.broken img{
-  display:none;
-}
-
-.photo-card.broken{
-  min-height:150px;
+.photo-missing {
+  aspect-ratio:4/5;
   display:grid;
   place-items:center;
-  background:linear-gradient(145deg,#fff0f5,#ffe9c8);
+  text-align:center;
+  color:#c58aa0;
+  font-size:11px;
+  background:linear-gradient(145deg,#fff0f5,#fff4dc);
+  padding:10px;
+  border-radius:3px;
+}
+
+.photo-end {
+  text-align:center;
+  margin-top:35px;
+  font-family:'Playfair Display',serif;
+  color:#a0bcca;
+  font-style:italic;
+  font-size:16px;
 }
 
 /* FINAL */
 
-.final-section{
+.final-section {
   padding:85px 20px 65px;
   text-align:center;
   background:
@@ -711,27 +949,28 @@ button{font-family:inherit;cursor:pointer;border:0}
     #fff9f1;
 }
 
-.final-flower{
+.final-flower {
   width:52px;
   height:52px;
-  margin:0 auto 20px;
+  color:#d6ae58;
+  margin-bottom:20px;
 }
 
-.final-title{
+.final-title {
   font-family:'Playfair Display',serif;
   font-size:clamp(25px,6vw,39px);
   line-height:1.6;
   color:#ce7999;
 }
 
-.final-subtitle{
+.final-subtitle {
   color:#b89578;
   font-size:11px;
   letter-spacing:2px;
   margin-top:22px;
 }
 
-footer{
+footer {
   text-align:center;
   background:#fff1f5;
   padding:20px;
@@ -740,9 +979,9 @@ footer{
   letter-spacing:1px;
 }
 
-/* PHOTO VIEWER */
+/* PHOTO MODAL */
 
-#photoModal{
+#photoModal {
   position:fixed;
   inset:0;
   z-index:50;
@@ -752,9 +991,9 @@ footer{
   padding:20px;
 }
 
-#photoModal.show{display:grid}
+#photoModal.show { display:grid; }
 
-#photoModal img{
+#photoModal img {
   max-width:95%;
   max-height:78vh;
   object-fit:contain;
@@ -762,7 +1001,7 @@ footer{
   border-radius:5px;
 }
 
-.modal-close{
+.modal-close {
   position:absolute;
   top:25px;
   right:25px;
@@ -771,30 +1010,81 @@ footer{
   width:40px;
   height:40px;
   border-radius:50%;
-  font-size:22px;
+  font-size:20px;
 }
 
-@media(min-width:650px){
-  .photo-grid{grid-template-columns:repeat(3,1fr);gap:22px}
-  .photobook{padding:25px}
+/* RESPONSIVE */
+
+@media(min-width:650px) {
+  .photo-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:35px 27px;
+  }
+  .photo-book { padding:45px; }
 }
 
-@media(max-width:380px){
-  .countdown-grid{gap:5px}
-  .countdown-unit{padding:12px 2px}
-  .pin-body{padding:16px}
-  .pin-display{gap:7px}
-  .pin-display span{width:11px;height:11px}
+@media(min-width:850px) {
+  .photo-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+
+@media(max-width:380px) {
+  .pin-body { padding:17px 13px 22px; }
+  .robot-stage { transform:scale(.92);margin-bottom:5px; }
+  .keypad { gap:8px; }
+  .keypad button { height:48px; }
+  .photo-grid { gap:25px 12px; }
+  .photo-card { padding:7px 7px 12px; }
+  .birthday-popup-card { padding:23px 15px 19px; }
+  .countdown-grid { gap:5px; }
+  .countdown-number { font-size:21px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- BACKGROUND -->
 <div class="bg-decoration" id="decor"></div>
 
-<!-- OPENING -->
+<!-- SVG SYMBOLS -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     style="position:absolute;width:0;height:0;overflow:hidden">
 
+  <symbol id="crownIcon" viewBox="0 0 64 64">
+    <path d="M8 20L20 31L31 9L43 31L56 20L51 49H13Z"
+      fill="#f4d78e" stroke="#cba85e"
+      stroke-width="3" stroke-linejoin="round"/>
+    <path d="M13 53H51" stroke="#cba85e"
+      stroke-width="4" stroke-linecap="round"/>
+    <circle cx="8" cy="17" r="4" fill="#f4c7d7"/>
+    <circle cx="31" cy="7" r="4" fill="#f4c7d7"/>
+    <circle cx="56" cy="17" r="4" fill="#f4c7d7"/>
+  </symbol>
+
+  <symbol id="flowerIcon" viewBox="0 0 64 64">
+    <g fill="#f5c5d7" stroke="#d98da9" stroke-width="1.5">
+      <circle cx="32" cy="15" r="9"/>
+      <circle cx="47" cy="25" r="9"/>
+      <circle cx="42" cy="43" r="9"/>
+      <circle cx="22" cy="43" r="9"/>
+      <circle cx="17" cy="25" r="9"/>
+    </g>
+    <circle cx="32" cy="30" r="7" fill="#f5d98e"/>
+  </symbol>
+
+</svg>
+
+<!-- OPENING -->
 <div id="opening">
   <div class="opening-content">
     <p class="opening-subtitle">A LITTLE SOMETHING FOR YOU</p>
@@ -812,93 +1102,117 @@ footer{
 </div>
 
 <!-- PIN SCREEN -->
-
 <div id="pinScreen">
   <div class="pin-card">
 
     <div class="pin-top">
       <span>♡ LOVE LETTER ♡</span>
-      <div class="pin-dots"><span></span><span></span><span></span></div>
+      <div class="pin-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </div>
 
     <div class="pin-body">
 
-      <!-- ROBOT SVG ANIMATION -->
+      <!-- CAT ROBOT -->
+      <div class="robot-stage">
 
-      <div class="robot-container">
+        <svg class="cat-robot"
+             viewBox="0 0 180 190"
+             xmlns="http://www.w3.org/2000/svg">
 
-        <svg class="robot" viewBox="0 0 145 160" xmlns="http://www.w3.org/2000/svg">
-
-          <!-- Antenna -->
-          <path d="M72 16V27" stroke="#d9799d" stroke-width="6"/>
-          <rect x="65" y="5" width="14" height="14" fill="#28202a"/>
-          <rect x="69" y="9" width="6" height="6" fill="#ff8bb4"/>
-
-          <!-- Head -->
-          <path d="M25 36H120V99H25Z" fill="#28202a"/>
-          <path d="M32 43H113V91H32Z" fill="#fff0f5"/>
-
-          <!-- Ears -->
-          <rect x="17" y="51" width="12" height="28" fill="#28202a"/>
-          <rect x="116" y="51" width="12" height="28" fill="#28202a"/>
-          <rect x="20" y="57" width="8" height="15" fill="#f5a9c3"/>
-          <rect x="117" y="57" width="8" height="15" fill="#f5a9c3"/>
-
-          <!-- Pink hair details -->
-          <rect x="36" y="34" width="13" height="9" fill="#f5a9c3"/>
-          <rect x="96" y="34" width="13" height="9" fill="#f5a9c3"/>
-
-          <!-- Eyes -->
-          <g class="robot-eye">
-            <rect x="43" y="56" width="15" height="19" fill="#28202a"/>
-            <rect x="87" y="56" width="15" height="19" fill="#28202a"/>
-            <rect x="47" y="59" width="7" height="9" fill="#fff"/>
-            <rect x="91" y="59" width="7" height="9" fill="#fff"/>
+          <g class="cat-tail">
+            <path d="M137 144 Q166 130 157 108 Q151 95 165 91"
+              fill="none" stroke="#d987a8"
+              stroke-width="13" stroke-linecap="round"/>
+            <path d="M137 144 Q166 130 157 108 Q151 95 165 91"
+              fill="none" stroke="#f5c7d8"
+              stroke-width="8" stroke-linecap="round"/>
           </g>
 
-          <!-- Blush -->
-          <rect x="34" y="78" width="12" height="5" rx="2" fill="#f4a5bf"/>
-          <rect x="100" y="78" width="12" height="5" rx="2" fill="#f4a5bf"/>
-
-          <!-- Mouth -->
-          <path d="M65 83Q72 90 79 83" stroke="#bb6489" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-          <!-- Neck -->
-          <rect x="65" y="98" width="14" height="9" fill="#d9799d"/>
-
-          <!-- Body -->
-          <rect x="39" y="104" width="67" height="43" rx="10" fill="#28202a"/>
-          <rect x="45" y="109" width="55" height="32" rx="7" fill="#fff0f5"/>
-
-          <!-- Heart -->
-          <path d="M72 132 C68 128 55 120 63 115 C67 112 72 117 72 120 C75 115 82 112 86 117 C92 125 78 130 72 135Z" fill="#ed648d"/>
-
-          <!-- Left waving arm -->
-          <g class="robot-arm-left">
-            <rect x="23" y="107" width="14" height="30" rx="3" fill="#28202a"/>
-            <rect x="27" y="111" width="7" height="21" fill="#f5a9c3"/>
+          <g class="cat-ear-left">
+            <path d="M24 64 L22 15 Q22 7 31 13 L62 39Z"
+              fill="#fff9fb" stroke="#dc94ae" stroke-width="5"/>
+            <path d="M32 39 L30 25 L48 40Z" fill="#f3a9c2"/>
           </g>
 
-          <!-- Right arm -->
-          <g class="robot-arm-right">
-            <rect x="108" y="107" width="14" height="30" rx="3" fill="#28202a"/>
-            <rect x="111" y="111" width="7" height="21" fill="#f5a9c3"/>
+          <g class="cat-ear-right">
+            <path d="M118 39 L149 13 Q158 7 158 17 L156 64Z"
+              fill="#fff9fb" stroke="#dc94ae" stroke-width="5"/>
+            <path d="M132 40 L151 25 L149 41Z" fill="#f3a9c2"/>
           </g>
 
-          <!-- Feet -->
-          <rect x="49" y="145" width="19" height="7" fill="#28202a"/>
-          <rect x="77" y="145" width="19" height="7" fill="#28202a"/>
-          <rect x="53" y="145" width="11" height="4" fill="#f5a9c3"/>
-          <rect x="81" y="145" width="11" height="4" fill="#f5a9c3"/>
+          <rect x="23" y="35" width="134" height="108"
+            rx="38" fill="#fffafd"
+            stroke="#dc94ae" stroke-width="5"/>
+
+          <path d="M90 44 C84 35 72 43 90 58
+                   C108 43 96 35 90 44Z"
+            fill="#efabc5"/>
+
+          <g class="cat-eye">
+            <ellipse cx="62" cy="82" rx="8" ry="11" fill="#70435b"/>
+            <ellipse cx="118" cy="82" rx="8" ry="11" fill="#70435b"/>
+            <circle cx="59" cy="78" r="3" fill="white"/>
+            <circle cx="115" cy="78" r="3" fill="white"/>
+          </g>
+
+          <ellipse cx="43" cy="104" rx="11" ry="6" fill="#f5bfd1"/>
+          <ellipse cx="137" cy="104" rx="11" ry="6" fill="#f5bfd1"/>
+
+          <path d="M85 101 Q90 96 95 101 L90 106Z"
+            fill="#d9799d"/>
+
+          <g stroke="#d99bb3" stroke-width="2.2"
+             stroke-linecap="round" fill="none">
+            <path d="M38 96 L18 91"/>
+            <path d="M38 105 L15 105"/>
+            <path d="M42 113 L22 120"/>
+            <path d="M142 96 L162 91"/>
+            <path d="M142 105 L165 105"/>
+            <path d="M138 113 L158 120"/>
+          </g>
+
+          <path d="M84 111 Q90 118 96 111"
+            fill="none" stroke="#bd7694"
+            stroke-width="2.5" stroke-linecap="round"/>
+
+          <rect x="48" y="141" width="84" height="43"
+            rx="17" fill="#fff9fb"
+            stroke="#dc94ae" stroke-width="4"/>
+
+          <g class="cat-paw">
+            <rect x="27" y="143" width="21" height="37"
+              rx="10" fill="#f5c7d8"
+              stroke="#d987a8" stroke-width="3"/>
+          </g>
+
+          <rect x="132" y="143" width="21" height="37"
+            rx="10" fill="#f5c7d8"
+            stroke="#d987a8" stroke-width="3"/>
+
+          <path d="M90 175
+            C84 167 70 160 77 152
+            C82 146 88 151 90 156
+            C94 149 103 146 108 153
+            C114 161 98 170 90 175Z"
+            fill="#ed7da5"/>
 
         </svg>
 
-        <!-- Flying heart -->
-        <svg class="flying-heart" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 28C12 24 2 17 2 10C2 2 12 0 16 8C21 0 30 2 30 10C30 17 20 24 16 28Z" fill="#ee648f"/>
-          <path d="M9 9Q11 5 14 8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <svg class="cat-heart" viewBox="0 0 40 40">
+          <path d="M20 35C16 30 3 22 4 13
+            C5 3 17 2 20 12
+            C24 2 36 3 37 13
+            C38 22 25 30 20 35Z"
+            fill="#ed7da5"
+            stroke="#d9799d"
+            stroke-width="2"/>
         </svg>
 
+        <div class="robot-shadow"></div>
       </div>
 
       <p class="pin-message">
@@ -907,7 +1221,14 @@ footer{
         kamuu lahirr yaaa sayangg
       </p>
 
-      <div class="pin-display" id="pinDisplay"></div>
+      <div class="pin-display" id="pinDisplay">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
 
       <div class="keypad">
         <button onclick="pressPin('1')">1</button>
@@ -920,7 +1241,7 @@ footer{
         <button onclick="pressPin('8')">8</button>
         <button onclick="pressPin('9')">9</button>
         <button class="special" onclick="clearPin()">C</button>
-        <button class="special" onclick="pressPin('0')">0</button>
+        <button onclick="pressPin('0')">0</button>
         <button class="special" onclick="deletePin()">⌫</button>
       </div>
 
@@ -930,76 +1251,66 @@ footer{
   </div>
 </div>
 
-<!-- COUNTDOWN -->
+<!-- NEW: BIRTHDAY COUNTDOWN POPUP -->
+<div id="birthdayPopup">
+  <div class="birthday-popup-card">
 
-<div id="countdownScreen" class="hidden">
+    <div class="popup-decoration">♡</div>
 
-  <div class="countdown-card">
+    <h2 class="popup-title">A little surprise ♡</h2>
 
-    <svg class="crown-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 20L19 31L31 10L45 31L56 20L50 49H14Z" fill="#f3c96e" stroke="#d6ae58" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M15 52H49" stroke="#d6ae58" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="8" cy="17" r="5" fill="#ed9bb7"/>
-      <circle cx="31" cy="8" r="5" fill="#ed9bb7"/>
-      <circle cx="56" cy="17" r="5" fill="#ed9bb7"/>
-    </svg>
-
-    <h2 class="countdown-title">
-      Yahhhh beyuuummm bisaaa sayanagg di bukaaa naa
-    </h2>
-
-    <p class="countdown-description">
-      tungguu ultahh kamuu yaaa sayangg<br>
-      ada sesuatu yang sudah menunggu kamu di sini.
+    <p class="popup-message">
+      maappp yaaa sayangg cantiii web nyaaa
+      belumm bisaaa di bukaa, nantii bukaa naa
+      pass ultahh kamuu yaa
     </p>
+
+    <p class="popup-date-label">YOUR SPECIAL DAY</p>
+
+    <p class="popup-date">17 Agustus 2027</p>
 
     <div class="countdown-grid">
 
-      <div class="countdown-unit">
-        <strong id="months">00</strong>
-        <span>BULAN</span>
+      <div class="countdown-item">
+        <span class="countdown-number" id="countDays">000</span>
+        <span class="countdown-label">HARI</span>
       </div>
 
-      <div class="countdown-unit">
-        <strong id="days">00</strong>
-        <span>HARI</span>
+      <div class="countdown-item">
+        <span class="countdown-number" id="countHours">00</span>
+        <span class="countdown-label">JAM</span>
       </div>
 
-      <div class="countdown-unit">
-        <strong id="hours">00</strong>
-        <span>JAM</span>
+      <div class="countdown-item">
+        <span class="countdown-number" id="countMinutes">00</span>
+        <span class="countdown-label">MENIT</span>
       </div>
 
-      <div class="countdown-unit">
-        <strong id="minutes">00</strong>
-        <span>MENIT</span>
+      <div class="countdown-item">
+        <span class="countdown-number" id="countSeconds">00</span>
+        <span class="countdown-label">DETIK</span>
       </div>
 
     </div>
 
-    <div class="countdown-unit" style="max-width:100px;margin:10px auto 0">
-      <strong id="seconds">00</strong>
-      <span>DETIK</span>
-    </div>
+    <p class="popup-footer">
+      just a little more time, pretty girl ♡
+    </p>
 
-    <p class="countdown-date">17 AGUSTUS 2027 ♡</p>
-    <p class="countdown-small">a little gift, made with love.</p>
+    <button class="popup-close" onclick="closeBirthdayPopup()">
+      IYAAA AKU TUNGGUU ♡
+    </button>
 
   </div>
 </div>
 
 <!-- MAIN WEBSITE -->
-
 <main id="mainPage">
 
   <header class="hero">
 
-    <svg class="hero-crown" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 20L19 31L31 10L45 31L56 20L50 49H14Z" fill="#f3c96e" stroke="#d6ae58" stroke-width="2"/>
-      <path d="M15 52H49" stroke="#d6ae58" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="8" cy="17" r="5" fill="#ed9bb7"/>
-      <circle cx="31" cy="8" r="5" fill="#ed9bb7"/>
-      <circle cx="56" cy="17" r="5" fill="#ed9bb7"/>
+    <svg class="hero-crown" viewBox="0 0 64 64">
+      <use href="#crownIcon"/>
     </svg>
 
     <p class="hero-label">A VERY SPECIAL DAY</p>
@@ -1011,16 +1322,18 @@ footer{
 
     <p class="hero-subtitle">
       harii iniii adalaahh harii kamuuu,<br>
-      semogaaa semuaaa hal baikk datangg ke kamuuu
+      semogaaa semuaaa hal baikk datangg ke kamuuu 🤍
     </p>
 
     <div class="hero-divider"></div>
-    <p class="scroll-hint">SCROLL DOWN TO SEE YOUR GIFT ↓</p>
+
+    <p class="scroll-hint">
+      SCROLL DOWN TO SEE YOUR GIFT ↓
+    </p>
 
   </header>
 
   <!-- LETTER -->
-
   <section class="section" id="letter">
 
     <div class="section-heading">
@@ -1031,55 +1344,58 @@ footer{
 
     <div class="letter-card">
 
-      <div class="letter-top">For my favorite person ♡</div>
+      <div class="letter-top">
+        For my favorite person ♡
+      </div>
 
-      <div class="letter-text">selamattt ulangg taunnnnn sayaanggg, gakerasaaaa yaaa udahh waktuunyaaa kamuu bukaaaaa semogaaa kamuu gaaa lupaa samaaaa sesuatuuu spesiall iniii yaaa, kaloo misall naaa kitaaa sudaaa asingg teteppp usahaaainnn bukaaa iniii yaaa walaupun kitaa udaa masingg masingg tapii inii websiteee nungguuu kamuu bukaaa loooo, semogaaaa kamuu bahagiaaa teyussss yaaa, semogaaa kamuu bisaaa lebiii baikkk lagiii kaloo adaa cowoo baruu jangannn siaaa siaaa inn diaa yaaaa, cintaii diaaa oteeee? jangann lupaaa makann yangg teraturrrr yaaa, jagaaa dirii baikk baikkkkk, mungkinnn iniii pemberiannn darii akuuu untuu kamuuuu sekaligusss kadoo terakhirrr darii akuu yaa walaupunnn akuuu gakk ngasihh langsunggg di harii ulangg tauun kamuu tapii percayaaa laaa setelaaa kamuu membukaaa website inii akuu punn sudaaaa mengucapkannn selamatt ulangg tauunn ke kamuuu, yaa udaaa yaaa mungkinnn inii ajaaa yangg akuuu bisa kasiii ke kamuuu, lovee youu sayangg cintaaaa, selamaatttt ulangggg tauuunnnnn yaaaaaaa cantiiii, babaiii makasiii sudaa melihattt pesann inii 🤍💌</div>
+      <div class="letter-text">selamattt ulangg taunnnnn sayaanggg, gakerasaaaa yaaa udahh waktuunyaaa kamuu bukaaaaa semogaaa kamuu gaaa lupaa samaaaa sesuatuuu spesiall iniii yaaa, kaloo misall naaa kitaaa sudaaa asingg teteppp usahaaainnn bukaaa iniii yaaa walaupun kitaa udaa masingg masingg tapii inii websiteee nungguuu kamuu bukaaa loooo, semogaaaa kamuu bahagiaaa teyussss yaaa, semogaaa kamuu bisaaa lebiii baikkk lagiii kaloo adaa cowoo baruu jangannn siaaa siaaa inn diaa yaaaa, cintaii diaaa oteeee? jangann lupaaa makann yangg teraturrrr yaaa, jagaaa dirii baikk baikkkkk, mungkinnn iniii pemberiannn darii akuuu untuu kamuuu sekaligusss kadoo terakhirrr darii akuu yaa walaupunnn akuuu gakk ngasihh langsunggg di harii ulangg tauun kamuu tapii percayaaa laaa setelaaa kamuu membukaaa website inii akuu punn sudaaaa mengucapkannn selamatt ulangg tauunn ke kamuuu, yaa udaaa yaaa mungkinnn inii ajaaa yangg akuuu bisa kasiii ke kamuuu, lovee youu sayangg cintaaaa, selamaatttt ulangggg tauuunnnnn yaaaaaaa cantiiii, babaiii makasiii sudaa melihattt pesann inii 🤍💌</div>
 
-      <div class="letter-bottom">with love, from me ♡</div>
+      <div class="letter-bottom">
+        with love, from me ♡
+      </div>
 
     </div>
   </section>
 
-  <!-- ONE UNIFIED PHOTO BOOK -->
+  <!-- PHOTO BOOK -->
+  <section id="memories">
 
-  <section class="section" id="memories">
+    <div class="memories-inner">
 
-    <div class="section-heading">
-      <small>OUR LITTLE MEMORIES</small>
-      <h2>Little Photo Book</h2>
-      <p>beberapa foto yang ingin aku simpan di sini ♡</p>
-    </div>
-
-    <p class="photo-intro">
-      setiap foto punya ceritanya masing-masing.<br>
-      semoga kenangan kecil ini tetap jadi sesuatu yang indah.
-    </p>
-
-    <div class="photobook">
-
-      <div class="photobook-header">
-        <h3>Our Beautiful Memories</h3>
-        <p>17 LITTLE PIECES OF MEMORIES ♡</p>
+      <div class="section-heading">
+        <small>OUR LITTLE MEMORIES</small>
+        <h2>Little Photo Book</h2>
+        <p>beberapa foto yang ingin aku simpan di sini ♡</p>
       </div>
 
-      <div class="photo-grid" id="photoGrid"></div>
+      <p class="photo-intro">
+        setiap foto punya ceritanya masing-masing.<br>
+        semoga kenangan kecil ini tetap jadi sesuatu yang indah.
+      </p>
 
+      <div class="photo-book">
+
+        <div class="photo-book-decoration">
+          <svg viewBox="0 0 64 64">
+            <use href="#flowerIcon"/>
+          </svg>
+        </div>
+
+        <div class="photo-grid" id="photoGrid"></div>
+
+        <div class="photo-end">
+          little memories, forever in my heart ♡
+        </div>
+
+      </div>
     </div>
-
   </section>
 
   <!-- FINAL -->
-
   <section class="final-section">
 
-    <svg class="final-flower" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-      <g fill="#f3a6c0">
-        <ellipse cx="32" cy="15" rx="9" ry="15"/>
-        <ellipse cx="32" cy="49" rx="9" ry="15"/>
-        <ellipse cx="15" cy="32" rx="15" ry="9"/>
-        <ellipse cx="49" cy="32" rx="15" ry="9"/>
-      </g>
-      <circle cx="32" cy="32" r="10" fill="#f4ce75"/>
+    <svg class="final-flower" viewBox="0 0 64 64">
+      <use href="#flowerIcon"/>
     </svg>
 
     <h2 class="final-title">
@@ -1100,390 +1416,534 @@ footer{
 </main>
 
 <!-- PHOTO MODAL -->
-
 <div id="photoModal" onclick="closePhoto()">
+
   <button class="modal-close" onclick="closePhoto()">×</button>
+
   <img id="modalImage" src="" alt="Memory">
+
 </div>
 
 <script>
 
-/* ====================================
+/* ======================================
    1. WEBSITE CONFIGURATION
-==================================== */
+====================================== */
 
-// TRUE  = PREVIEW, bisa melihat isi website.
-// FALSE = LOCK, wajib PIN dan menunggu tanggal ulang tahun.
+// PREVIEW FALSE = LOCK AKTIF
+const PREVIEW = false;
 
-const PREVIEW = true;
+// PIN 6 DIGIT
+const BIRTHDAY_PIN = "170812";
 
-// MASUKKAN PIN TANGGAL LAHIR DIA DI SINI.
-// Contoh 6 digit: 170810
-// Ganti dengan tanggal lahir sebenarnya.
-
-const BIRTHDAY_PIN = "GANTI_PIN";
-
-// Jumlah digit PIN otomatis mengikuti isi BIRTHDAY_PIN.
-const PIN_LENGTH = BIRTHDAY_PIN.length;
-
-// Target pembukaan: 17 Agustus 2027 pukul 00.00 WIB.
+// TARGET TANGGAL
 const TARGET_DATE = new Date("2027-08-17T00:00:00+07:00");
 
 let currentPin = "";
+let isOpening = false;
+let isChecking = false;
 let countdownInterval = null;
 
-/* ====================================
-   2. DECORATIONS
-==================================== */
+/* ======================================
+   2. BACKGROUND DECORATIONS
+====================================== */
 
 const decor = document.getElementById("decor");
 
-for(let i=0;i<23;i++){
-  const heart=document.createElement("span");
-  heart.className="floating-heart";
-  heart.textContent="♡";
-  heart.style.left=Math.random()*100+"%";
-  heart.style.top=Math.random()*100+"%";
-  heart.style.fontSize=(12+Math.random()*18)+"px";
-  heart.style.animationDelay=Math.random()*5+"s";
+for (let i = 0; i < 23; i++) {
+
+  const heart = document.createElement("span");
+
+  heart.className = "floating-heart";
+  heart.textContent = "♡";
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.top = Math.random() * 100 + "%";
+  heart.style.fontSize = (12 + Math.random() * 18) + "px";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+
   decor.appendChild(heart);
 }
 
-for(let i=0;i<35;i++){
-  const star=document.createElement("span");
-  star.className="sparkle";
-  star.style.left=Math.random()*100+"%";
-  star.style.top=Math.random()*100+"%";
-  star.style.animationDelay=Math.random()*3+"s";
+for (let i = 0; i < 35; i++) {
+
+  const star = document.createElement("span");
+
+  star.className = "sparkle";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 3 + "s";
+
   decor.appendChild(star);
 }
 
-/* ====================================
-   3. OPENING
-==================================== */
+/* ======================================
+   3. FLOWER BURST
+====================================== */
 
-function openEnvelope(){
+function createFlowerBurst() {
 
-  const envelope=document.getElementById("envelope");
+  const container = document.createElement("div");
+
+  container.className = "flower-burst";
+
+  const colors = [
+    ["#f6b5cf","#fff0a8"],
+    ["#b9d9f5","#fff1b9"],
+    ["#d9b8ed","#fff0b0"],
+    ["#ffc4b8","#ffe6a1"],
+    ["#f5a9c3","#fff6cf"]
+  ];
+
+  for (let i = 0; i < 26; i++) {
+
+    const flower = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg"
+    );
+
+    flower.setAttribute("viewBox","0 0 64 64");
+
+    flower.classList.add("burst-flower");
+
+    const color = colors[i % colors.length];
+
+    flower.style.setProperty(
+      "--size",
+      (19 + Math.random() * 22) + "px"
+    );
+
+    flower.style.setProperty(
+      "--x",
+      (Math.random() * 560 - 280) + "px"
+    );
+
+    flower.style.setProperty(
+      "--y",
+      (Math.random() * 650 - 325) + "px"
+    );
+
+    flower.style.setProperty(
+      "--rotation",
+      (Math.random() * 300 - 150) + "deg"
+    );
+
+    flower.style.setProperty(
+      "--delay",
+      (Math.random() * .35) + "s"
+    );
+
+    flower.innerHTML = `
+      <g fill="${color[0]}" stroke="${color[0]}" stroke-width="1">
+        <ellipse cx="32" cy="15" rx="8" ry="12"/>
+        <ellipse cx="32" cy="49" rx="8" ry="12"/>
+        <ellipse cx="15" cy="32" rx="12" ry="8"/>
+        <ellipse cx="49" cy="32" rx="12" ry="8"/>
+        <ellipse cx="20" cy="20" rx="8" ry="12"
+          transform="rotate(-45 20 20)"/>
+        <ellipse cx="44" cy="44" rx="8" ry="12"
+          transform="rotate(-45 44 44)"/>
+      </g>
+      <circle cx="32" cy="32" r="8" fill="${color[1]}"/>
+    `;
+
+    container.appendChild(flower);
+  }
+
+  document.body.appendChild(container);
+
+  setTimeout(() => {
+    container.remove();
+  },2300);
+}
+
+/* ======================================
+   4. OPENING ENVELOPE
+====================================== */
+
+function openEnvelope() {
+
+  if (isOpening) return;
+
+  isOpening = true;
+
+  createFlowerBurst();
+
+  const envelope = document.getElementById("envelope");
+
   envelope.classList.add("open");
 
-  setTimeout(()=>{
+  setTimeout(() => {
+
     document.getElementById("opening").classList.add("hide");
+
     document.getElementById("pinScreen").classList.add("show");
-  },900);
 
+    isOpening = false;
+
+  },1500);
 }
 
-/* ====================================
-   4. PIN DISPLAY
-==================================== */
+/* ======================================
+   5. PIN SYSTEM - SIX DIGITS
+====================================== */
 
-function initializePin(){
+function updatePinDisplay() {
 
-  const display=document.getElementById("pinDisplay");
-  display.innerHTML="";
+  const dots = document.querySelectorAll("#pinDisplay span");
 
-  for(let i=0;i<PIN_LENGTH;i++){
-    const dot=document.createElement("span");
-    display.appendChild(dot);
-  }
+  dots.forEach((dot,index) => {
 
-}
+    dot.classList.toggle(
+      "filled",
+      index < currentPin.length
+    );
 
-function updatePinDisplay(){
-
-  const dots=document.querySelectorAll("#pinDisplay span");
-
-  dots.forEach((dot,index)=>{
-    dot.classList.toggle("filled",index<currentPin.length);
   });
-
 }
 
-function pressPin(number){
+function pressPin(number) {
 
-  if(currentPin.length>=PIN_LENGTH)return;
+  if (isChecking) return;
 
-  currentPin+=number;
+  if (currentPin.length >= 6) return;
+
+  currentPin += number;
+
   updatePinDisplay();
 
-  document.getElementById("pinError").textContent="";
+  document.getElementById("pinError").textContent = "";
 
-  if(currentPin.length===PIN_LENGTH){
-    setTimeout(checkPin,250);
+  if (currentPin.length === 6) {
+
+    isChecking = true;
+
+    setTimeout(checkPin,300);
+
   }
-
 }
 
-function deletePin(){
+function deletePin() {
 
-  currentPin=currentPin.slice(0,-1);
+  if (isChecking) return;
+
+  currentPin = currentPin.slice(0,-1);
+
   updatePinDisplay();
 
-  document.getElementById("pinError").textContent="";
-
+  document.getElementById("pinError").textContent = "";
 }
 
-function clearPin(){
+function clearPin() {
 
-  currentPin="";
+  if (isChecking) return;
+
+  currentPin = "";
+
   updatePinDisplay();
 
-  document.getElementById("pinError").textContent="";
-
+  document.getElementById("pinError").textContent = "";
 }
 
-/* ====================================
-   5. CHECK PIN
-==================================== */
+/* ======================================
+   6. BIRTHDAY COUNTDOWN
+====================================== */
 
-function checkPin(){
+function updateCountdown() {
 
-  const correctPin=BIRTHDAY_PIN.trim();
+  const now = new Date();
+  const difference = TARGET_DATE.getTime() - now.getTime();
 
-  // Preview: menerima PIN sesuai jumlah digit.
-  // Lock: hanya menerima PIN yang benar.
+  // Jika waktu ulang tahun sudah tiba
+  if (difference <= 0) {
 
-  const isCorrect = PREVIEW
-    ? currentPin.length===PIN_LENGTH
-    : /^\d{6}$|^\d{8}$/.test(correctPin) && currentPin===correctPin;
-
-  if(!isCorrect){
-
-    document.getElementById("pinError").textContent=
-      "PIN-nyaa belum benerr sayanggg, coba lagiii yaaa ♡";
-
-    currentPin="";
-    updatePinDisplay();
+    document.getElementById("countDays").textContent = "000";
+    document.getElementById("countHours").textContent = "00";
+    document.getElementById("countMinutes").textContent = "00";
+    document.getElementById("countSeconds").textContent = "00";
 
     return;
-
   }
 
-  document.getElementById("pinScreen").classList.remove("show");
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
 
-  setTimeout(()=>{
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
 
-    if(PREVIEW){
-      showMainPage();
-    }else if(Date.now()>=TARGET_DATE.getTime()){
-      showMainPage();
-    }else{
-      showCountdown();
-    }
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
 
-  },650);
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
 
+  document.getElementById("countDays").textContent =
+    String(days).padStart(3,"0");
+
+  document.getElementById("countHours").textContent =
+    String(hours).padStart(2,"0");
+
+  document.getElementById("countMinutes").textContent =
+    String(minutes).padStart(2,"0");
+
+  document.getElementById("countSeconds").textContent =
+    String(seconds).padStart(2,"0");
 }
 
-/* ====================================
-   6. COUNTDOWN
-==================================== */
+/* ======================================
+   7. SHOW / CLOSE COUNTDOWN POPUP
+====================================== */
 
-function showCountdown(){
+function showBirthdayPopup() {
 
-  document.getElementById("countdownScreen").classList.remove("hidden");
+  const popup = document.getElementById("birthdayPopup");
+
+  popup.classList.add("show");
 
   updateCountdown();
 
-  if(countdownInterval){
+  // Hanya satu interval countdown
+  if (countdownInterval) {
     clearInterval(countdownInterval);
   }
 
-  countdownInterval=setInterval(updateCountdown,1000);
+  countdownInterval = setInterval(() => {
 
+    updateCountdown();
+
+    // Jika tanggal ulang tahun sudah tiba,
+    // jangan biarkan website tetap terkunci.
+    if (new Date() >= TARGET_DATE) {
+
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+
+      document.getElementById("birthdayPopup").classList.remove("show");
+
+      currentPin = "";
+      updatePinDisplay();
+
+      document.getElementById("pinError").textContent =
+        "sekarang waktunyaaa sayanggg ♡";
+
+    }
+
+  },1000);
 }
 
-function updateCountdown(){
+function closeBirthdayPopup() {
 
-  const now=new Date();
-  const target=TARGET_DATE;
+  document.getElementById("birthdayPopup").classList.remove("show");
 
-  let remaining=target.getTime()-now.getTime();
-
-  if(remaining<=0){
-
+  if (countdownInterval) {
     clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
 
-    document.getElementById("countdownScreen").classList.add("hidden");
+  currentPin = "";
 
-    showMainPage();
+  updatePinDisplay();
+
+  document.getElementById("pinError").textContent = "";
+
+  isChecking = false;
+}
+
+/* ======================================
+   8. CHECK PIN
+====================================== */
+
+function checkPin() {
+
+  const correctPin = BIRTHDAY_PIN.trim();
+
+  const isCorrect =
+    /^\d{6}$/.test(correctPin) &&
+    currentPin === correctPin;
+
+  if (!isCorrect) {
+
+    document.getElementById("pinError").textContent =
+      "PIN-nyaa belum benerr sayanggg, coba lagiii yaaa ♡";
+
+    currentPin = "";
+
+    updatePinDisplay();
+
+    isChecking = false;
 
     return;
-
   }
 
-  // Menghitung bulan kalender secara akurat.
+  // CHECK TARGET DATE
+  if (!PREVIEW && new Date() < TARGET_DATE) {
 
-  let cursor=new Date(now);
-  let months=0;
+    // PIN benar, tetapi website belum waktunya dibuka.
+    // Tampilkan popup countdown.
+    currentPin = "";
 
-  while(months<120){
+    updatePinDisplay();
 
-    const next=new Date(cursor);
+    isChecking = false;
 
-    next.setMonth(next.getMonth()+1);
+    showBirthdayPopup();
 
-    if(next.getTime()>target.getTime())break;
-
-    cursor=next;
-    months++;
-
+    return;
   }
 
-  remaining=target.getTime()-cursor.getTime();
+  // Jika PIN benar dan tanggal sudah tiba,
+  // website bisa dibuka seperti biasa.
 
-  const days=Math.floor(remaining/86400000);
-  remaining%=86400000;
+  document.getElementById("pinError").textContent =
+    "yeayyy benerrr sayanggg ♡";
 
-  const hours=Math.floor(remaining/3600000);
-  remaining%=3600000;
+  document.querySelectorAll(".keypad button").forEach(button => {
+    button.disabled = true;
+  });
 
-  const minutes=Math.floor(remaining/60000);
-  remaining%=60000;
+  setTimeout(() => {
 
-  const seconds=Math.floor(remaining/1000);
+    document.getElementById("pinScreen").classList.remove("show");
 
-  document.getElementById("months").textContent=String(months).padStart(2,"0");
-  document.getElementById("days").textContent=String(days).padStart(2,"0");
-  document.getElementById("hours").textContent=String(hours).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
-  document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+    setTimeout(() => {
 
+      showMainPage();
+
+    },450);
+
+  },650);
 }
 
-/* ====================================
-   7. MAIN PAGE
-==================================== */
+/* ======================================
+   9. SHOW MAIN PAGE
+====================================== */
 
-function showMainPage(){
+function showMainPage() {
 
-  document.getElementById("countdownScreen").classList.add("hidden");
   document.getElementById("pinScreen").classList.remove("show");
 
-  document.getElementById("mainPage").style.display="block";
-
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById("mainPage").style.display = "block";
 
   createPhotoBook();
 
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 }
 
-/* ====================================
-   8. PHOTO BOOK
-==================================== */
+/* ======================================
+   10. COMBINED PHOTO BOOK
+====================================== */
 
-function createPhotoCard(number){
+function createPhotoBook() {
 
-  const figure=document.createElement("figure");
+  const grid = document.getElementById("photoGrid");
 
-  figure.className="photo-card";
+  if (grid.children.length > 0) return;
 
-  figure.style.setProperty(
-    "--rotate",
-    (Math.random()*4-2)+"deg"
-  );
+  for (let i = 1; i <= 17; i++) {
 
-  const img=document.createElement("img");
+    const figure = document.createElement("figure");
 
-  img.src=`photo${number}.jpg`;
-  img.alt=`Memory ${number}`;
-  img.loading="lazy";
+    figure.className = "photo-card";
 
-  img.onerror=function(){
+    figure.style.setProperty(
+      "--rotate",
+      (Math.random() * 5 - 2.5) + "deg"
+    );
 
-    figure.classList.add("broken");
+    const tape = document.createElement("div");
 
-    const placeholder=document.createElement("span");
+    tape.className = "photo-tape";
 
-    placeholder.textContent="Photo "+number;
+    const img = document.createElement("img");
 
-    figure.insertBefore(placeholder,img);
+    img.src = `photo${i}.jpg`;
 
-    img.remove();
+    img.alt = `Little Memory ${i}`;
 
-  };
+    img.loading = "lazy";
 
-  img.onclick=function(event){
+    img.onerror = function() {
 
-    event.stopPropagation();
+      const placeholder = document.createElement("div");
 
-    if(this.complete&&this.naturalWidth>0){
-      openPhoto(this.src);
-    }
+      placeholder.className = "photo-missing";
 
-  };
+      placeholder.textContent =
+        `photo${i}.jpg belum ditemukan`;
 
-  figure.onclick=function(){
+      this.replaceWith(placeholder);
+    };
 
-    const image=figure.querySelector("img");
+    img.onclick = function() {
 
-    if(image&&image.naturalWidth>0){
-      openPhoto(image.src);
-    }
+      if (this.complete && this.naturalWidth > 0) {
 
-  };
+        openPhoto(this.src);
 
-  const caption=document.createElement("figcaption");
+      }
+    };
 
-  caption.textContent="A little memory ♡";
+    const caption = document.createElement("figcaption");
 
-  figure.appendChild(img);
-  figure.appendChild(caption);
+    caption.textContent = "little memory ♡";
 
-  document.getElementById("photoGrid").appendChild(figure);
+    figure.appendChild(tape);
 
-}
+    figure.appendChild(img);
 
-function createPhotoBook(){
+    figure.appendChild(caption);
 
-  const grid=document.getElementById("photoGrid");
-
-  if(grid.children.length>0)return;
-
-  // Semua 17 foto berada dalam SATU photobook.
-
-  for(let i=1;i<=17;i++){
-    createPhotoCard(i);
+    grid.appendChild(figure);
   }
-
 }
 
-/* ====================================
-   9. PHOTO VIEWER
-==================================== */
+/* ======================================
+   11. PHOTO VIEWER
+====================================== */
 
-function openPhoto(src){
+function openPhoto(src) {
 
-  document.getElementById("modalImage").src=src;
+  document.getElementById("modalImage").src = src;
 
   document.getElementById("photoModal").classList.add("show");
-
 }
 
-function closePhoto(){
+function closePhoto() {
 
   document.getElementById("photoModal").classList.remove("show");
-
 }
 
-document.addEventListener("keydown",function(event){
+document.addEventListener("keydown",function(event) {
 
-  if(event.key==="Escape"){
+  if (event.key === "Escape") {
+
     closePhoto();
+
+    if (
+      document.getElementById("birthdayPopup").classList.contains("show")
+    ) {
+      closeBirthdayPopup();
+    }
+
   }
 
 });
 
-/* ====================================
-   10. INITIALIZATION
-==================================== */
-
-initializePin();
+/* ======================================
+   12. INITIALIZATION
+====================================== */
 
 console.log("Birthday Website Initialized");
-console.log("Preview:",PREVIEW);
-console.log("PIN digits:",PIN_LENGTH);
+console.log("PIN length: 6 digits");
+console.log("PIN configured successfully.");
+console.log("Preview mode:",PREVIEW);
+console.log("Target date:",TARGET_DATE.toString());
 
 </script>
 
