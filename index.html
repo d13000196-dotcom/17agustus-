@@ -1862,7 +1862,7 @@ function createPhotoBook() {
 
     const img = document.createElement("img");
 
-    img.src = `photo${i}.jpg`;
+    img.src = `photo${i}.png`;
 
     img.alt = `Little Memory ${i}`;
 
@@ -1875,7 +1875,7 @@ function createPhotoBook() {
       placeholder.className = "photo-missing";
 
       placeholder.textContent =
-        `photo${i}.jpg belum ditemukan`;
+        `photo${i}.png belum ditemukan`;
 
       this.replaceWith(placeholder);
     };
